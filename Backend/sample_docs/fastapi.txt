@@ -1,0 +1,2 @@
+FastAPI powers the retrieval backend service in this project and exposes the local retrieval endpoint.
+Unique verification token: manual-ingest-fastapi-sample-2026.
