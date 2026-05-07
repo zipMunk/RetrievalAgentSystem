@@ -1,0 +1,12 @@
+我需要你根据技术方案文档，进行项目初始化，你需要：
+1、分别构建前端和后端的目录结构，其中前端使用https://github.com/langgenius/webapp-conversation的模板，并分别为前后端配置环境。尤其是后端的虚拟环境
+2、根据技术方案，按功能填入构建完整的、具有层级结构的项目目录，并添加基本功能性代码
+3、构建测试入口脚本
+4、基于项目的功能和结构，分别为前后端目录创建一个AGENTS.md,再在项目根目录创建一份AGENTS.md
+5、初始化本地git仓库
+6、测试并确保项目的基本功能（不依赖于LLM和Dify的检索服务）能够运行
+注意，对于不确定的，例如远程连接的API服务地址，或者需要的API Key，可以以配置文件留空的形式，告诉我后续需要提供。对于方案中的可扩展功能写成。
+你需要尝试在本地配置Qdrant向量数据库，方法可参考https://qdrant.org.cn/documentation/quickstart
+特别地，如果需要embedding模型，从huggingface上（https://huggingface.co/collections/Qwen/qwen3-embedding）下载qwen的轻量级模型进行测试。
+
+dify api key；app-teSBZyfyiuuDdstsWwnNSKPu
