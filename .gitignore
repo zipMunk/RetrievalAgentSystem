@@ -1,0 +1,49 @@
+.DS_Store
+Thumbs.db
+
+# Node.js
+node_modules/
+.next/
+out/
+dist/
+coverage/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Data
+qdrant_storage/
+dify/
+
+# Local ML models / weights (keep placeholder only)
+Backend/models/*
+!Backend/models/.gitkeep
+
+# Common large model artifacts
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+
+# Git nested repositories
+my-app/.git/
