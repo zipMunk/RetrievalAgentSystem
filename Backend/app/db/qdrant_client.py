@@ -192,16 +192,11 @@ class QdrantStore:
 
         return records
 
-    def _build_query_filter(self, metadata_filter: dict[str, Any] | None):
-        if not metadata_filter:
-            return None
-
-        filter_payload = metadata_filter.get("filter")
-        if not isinstance(filter_payload, dict) or not filter_payload:
-            return None
+    @staticmethod
+    def _build_filter_conditions_from_payload_filter(filter_payload: dict[str, Any]):
+        """Translate the project's legacy filter payload into Qdrant conditions."""
 
         models_module = importlib.import_module("qdrant_client.models")
-        filter_class = getattr(models_module, "Filter")
         field_condition_class = getattr(models_module, "FieldCondition")
         match_value_class = getattr(models_module, "MatchValue")
         match_any_class = getattr(models_module, "MatchAny")
@@ -241,9 +236,107 @@ class QdrantStore:
                 )
             )
 
+        return conditions
+
+    @staticmethod
+    def _build_filter_condition_from_metadata_condition(condition: dict[str, Any]):
+        """Translate one official Dify metadata condition into a Qdrant condition."""
+
+        field_name = str(condition.get("name") or "").strip()
+        operator = str(condition.get("comparison_operator") or "").strip().lower()
+        value = condition.get("value")
+
+        if not field_name or not operator:
+            return None
+
+        models_module = importlib.import_module("qdrant_client.models")
+        field_condition_class = getattr(models_module, "FieldCondition")
+        match_value_class = getattr(models_module, "MatchValue")
+        match_any_class = getattr(models_module, "MatchAny")
+        match_except_class = getattr(models_module, "MatchExcept")
+        match_text_class = getattr(models_module, "MatchText")
+        range_class = getattr(models_module, "Range")
+        payload_field_class = getattr(models_module, "PayloadField")
+        is_empty_condition_class = getattr(models_module, "IsEmptyCondition")
+        is_null_condition_class = getattr(models_module, "IsNullCondition")
+
+        if operator in {"is", "="}:
+            return field_condition_class(key=field_name, match=match_value_class(value=value))
+
+        if operator in {"contains", "start with", "end with"}:
+            if value is None:
+                return None
+            return field_condition_class(key=field_name, match=match_text_class(text=str(value)))
+
+        if operator == "in":
+            if not isinstance(value, list) or not value:
+                return None
+            return field_condition_class(key=field_name, match=match_any_class(any=value))
+
+        if operator == "not in":
+            if not isinstance(value, list) or not value:
+                return None
+            return field_condition_class(key=field_name, match=match_except_class(except_=value))
+
+        if operator in {">", ">=", "≥", "<", "<=", "≤"}:
+            range_kwargs: dict[str, Any] = {}
+            if operator == ">":
+                range_kwargs["gt"] = value
+            elif operator in {">=", "≥"}:
+                range_kwargs["gte"] = value
+            elif operator == "<":
+                range_kwargs["lt"] = value
+            else:
+                range_kwargs["lte"] = value
+            return field_condition_class(key=field_name, range=range_class(**range_kwargs))
+
+        if operator in {"empty", "not empty"}:
+            payload_field = payload_field_class(key=field_name)
+            if operator == "empty":
+                return is_empty_condition_class(is_empty=payload_field)
+            return is_null_condition_class(is_null=payload_field)
+
+        return None
+
+    def _build_filter_from_official_metadata_conditions(self, metadata_filter: dict[str, Any]):
+        """Translate Dify official metadata_condition structure into a Qdrant filter."""
+
+        logical_operator = str(metadata_filter.get("logical_operator") or "and").strip().lower()
+        raw_conditions = metadata_filter.get("conditions")
+        if not isinstance(raw_conditions, list) or not raw_conditions:
+            return None
+
+        conditions = []
+        for raw_condition in raw_conditions:
+            if not isinstance(raw_condition, dict):
+                continue
+            qdrant_condition = self._build_filter_condition_from_metadata_condition(raw_condition)
+            if qdrant_condition is not None:
+                conditions.append(qdrant_condition)
+
         if not conditions:
             return None
+
+        models_module = importlib.import_module("qdrant_client.models")
+        filter_class = getattr(models_module, "Filter")
+        if logical_operator == "or":
+            return filter_class(should=conditions)
         return filter_class(must=conditions)
+
+    def _build_query_filter(self, metadata_filter: dict[str, Any] | None):
+        if not metadata_filter:
+            return None
+
+        filter_payload = metadata_filter.get("filter")
+        if isinstance(filter_payload, dict) and filter_payload:
+            models_module = importlib.import_module("qdrant_client.models")
+            filter_class = getattr(models_module, "Filter")
+            conditions = self._build_filter_conditions_from_payload_filter(filter_payload)
+            if not conditions:
+                return None
+            return filter_class(must=conditions)
+
+        return self._build_filter_from_official_metadata_conditions(metadata_filter)
 
     def scan_records(
         self,

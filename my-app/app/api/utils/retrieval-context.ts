@@ -23,8 +23,24 @@ interface RetrieverResource {
 const DEFAULT_BACKEND_URL = 'http://localhost:8000'
 const DEFAULT_TOP_K = 5
 const DEFAULT_SCORE_THRESHOLD = 0
-const MAX_CONTEXT_RECORDS = 5
-const MAX_CONTENT_CHARS = 1200
+const DEFAULT_MIN_CONTEXT_SCORE = 0.05
+const DEFAULT_MAX_CONTEXT_RECORDS = 2
+const DEFAULT_MAX_CONTENT_CHARS = 320
+
+const getPositiveInt = (value: string | undefined, fallback: number) => {
+  const parsed = Number(value)
+  return Number.isFinite(parsed) && parsed > 0 ? Math.floor(parsed) : fallback
+}
+
+const getMaxContextRecords = () => getPositiveInt(process.env.RETRIEVAL_CONTEXT_RECORDS, DEFAULT_MAX_CONTEXT_RECORDS)
+const getMaxContentChars = () => getPositiveInt(process.env.RETRIEVAL_CONTEXT_CHARS, DEFAULT_MAX_CONTENT_CHARS)
+
+const getNumber = (value: string | undefined, fallback: number) => {
+  const parsed = Number(value)
+  return Number.isFinite(parsed) ? parsed : fallback
+}
+
+const getMinContextScore = () => getNumber(process.env.RETRIEVAL_MIN_CONTEXT_SCORE, DEFAULT_MIN_CONTEXT_SCORE)
 
 const normalizeRecordTitle = (record: RetrievalRecord, index: number) => {
   const title = record.title?.trim()
@@ -32,16 +48,18 @@ const normalizeRecordTitle = (record: RetrievalRecord, index: number) => {
 }
 
 const truncateContent = (content: string) => {
-  if (content.length <= MAX_CONTENT_CHARS) {
+  const maxContentChars = getMaxContentChars()
+  if (content.length <= maxContentChars) {
     return content
   }
 
-  return `${content.slice(0, MAX_CONTENT_CHARS)}...`
+  return `${content.slice(0, maxContentChars)}...`
 }
 
 export const formatRetrievalContext = (records: RetrievalRecord[]) => {
   return records
-    .slice(0, MAX_CONTEXT_RECORDS)
+    .filter(record => Number.isFinite(record.score) && record.score >= getMinContextScore())
+    .slice(0, getMaxContextRecords())
     .map((record, index) => {
       const title = normalizeRecordTitle(record, index)
       const score = Number.isFinite(record.score) ? record.score.toFixed(3) : 'n/a'
@@ -52,11 +70,12 @@ export const formatRetrievalContext = (records: RetrievalRecord[]) => {
 }
 
 export const buildAugmentedQuery = (userQuery: string, records: RetrievalRecord[]) => {
-  if (!records.length) {
+  const contextRecords = records.filter(record => Number.isFinite(record.score) && record.score >= getMinContextScore())
+  if (!contextRecords.length) {
     return userQuery
   }
 
-  const contextBlock = formatRetrievalContext(records)
+  const contextBlock = formatRetrievalContext(contextRecords)
   return [
     promptTemplate,
     '',
@@ -71,7 +90,8 @@ export const buildAugmentedQuery = (userQuery: string, records: RetrievalRecord[
 
 export const buildRetrieverResources = (records: RetrievalRecord[]): RetrieverResource[] => {
   return records
-    .slice(0, MAX_CONTEXT_RECORDS)
+    .filter(record => Number.isFinite(record.score) && record.score >= getMinContextScore())
+    .slice(0, getMaxContextRecords())
     .map((record, index) => ({
       id: `local-retrieval-${index + 1}`,
       content: truncateContent(record.content.trim()),

@@ -43,6 +43,12 @@ class Settings(BaseModel):
     dify_external_api_key: str = ""
     qwen_embedding_model_dir: str = str(Path(__file__).resolve().parents[1] / "models" / "Qwen3-Embedding-0.6B")
     qwen_embedding_max_length: int = 512
+    knowledge_base_registry_path: str = str(Path(__file__).resolve().parents[1] / "data" / "knowledge_bases.json")
+
+    # Local persistence (sessions / conversations / messages)
+    session_registry_path: str = str(Path(__file__).resolve().parents[1] / "data" / "sessions.json")
+    conversation_registry_path: str = str(Path(__file__).resolve().parents[1] / "data" / "conversations.json")
+    message_storage_dir: str = str(Path(__file__).resolve().parents[1] / "data" / "messages")
 
 
 def _read_bool(name: str, default: bool) -> bool:
@@ -90,4 +96,20 @@ def get_settings() -> Settings:
             str(Path(__file__).resolve().parents[1] / "models" / "Qwen3-Embedding-0.6B"),
         ),
         qwen_embedding_max_length=int(os.getenv("QWEN_EMBEDDING_MAX_LENGTH", "512")),
+        knowledge_base_registry_path=os.getenv(
+            "KNOWLEDGE_BASE_REGISTRY_PATH",
+            str(Path(__file__).resolve().parents[1] / "data" / "knowledge_bases.json"),
+        ),
+        session_registry_path=os.getenv(
+            "SESSION_REGISTRY_PATH",
+            str(Path(__file__).resolve().parents[1] / "data" / "sessions.json"),
+        ),
+        conversation_registry_path=os.getenv(
+            "CONVERSATION_REGISTRY_PATH",
+            str(Path(__file__).resolve().parents[1] / "data" / "conversations.json"),
+        ),
+        message_storage_dir=os.getenv(
+            "MESSAGE_STORAGE_DIR",
+            str(Path(__file__).resolve().parents[1] / "data" / "messages"),
+        ),
     )

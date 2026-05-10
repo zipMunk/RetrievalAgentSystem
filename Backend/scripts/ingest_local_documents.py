@@ -1,4 +1,4 @@
-"""Manual CLI for ingesting local markdown and text files into Qdrant."""
+"""Manual CLI for ingesting local markdown, text, and PDF files into Qdrant."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     settings = get_settings()
     parser = argparse.ArgumentParser(
-        description="Read local .md/.txt files and batch ingest them into a Qdrant collection.",
+        description="Read local .md/.txt/.pdf files and batch ingest them into a Qdrant collection.",
     )
     parser.add_argument("paths", nargs="+", help="One or more files or directories to ingest.")
     parser.add_argument(
@@ -86,7 +86,7 @@ def main() -> int:
 
     file_paths = discover_supported_files(args.paths)
     if not file_paths:
-        print("No supported .md or .txt files found.", file=sys.stderr)
+        print("No supported .md, .txt, or .pdf files found.", file=sys.stderr)
         return 2
 
     effective_chunk_target_tokens = min(args.chunk_target_tokens, args.chunk_max_tokens)

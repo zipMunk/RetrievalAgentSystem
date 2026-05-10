@@ -1,0 +1,13 @@
+[
+  {
+    "id": "3b42fdceb2274214ab27035fc56ae2cb",
+    "conversation_id": "1e0b9649cea74360aa2edb5ad5e095c7",
+    "role": "user",
+    "content": "hello",
+    "created_at": "2026-05-09T18:40:44.046614+00:00",
+    "dify_message_id": null,
+    "metadata": {
+      "x": 1
+    }
+  }
+]

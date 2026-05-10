@@ -89,3 +89,35 @@
 .textArea:focus+div .sendBtn {
   background-image: url(./icons/send-active.svg);
 }
+
+.attachmentControl :global(button),
+.imageUploadControl :global(button) {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  padding: 0 !important;
+  border-radius: 9999px !important;
+  background: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+  color: #065f46 !important;
+}
+
+.attachmentControl :global(button:hover),
+.imageUploadControl :global(button:hover) {
+  background: #d1fae5 !important;
+  border-color: #6ee7b7 !important;
+}
+
+.attachmentControl :global(button span) {
+  display: none;
+}
+
+.attachmentControl :global(button svg),
+.imageUploadControl :global(button svg) {
+  margin: 0;
+}
+
+.imageUploadControl {
+  display: flex;
+  align-items: center;
+}

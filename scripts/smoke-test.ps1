@@ -4,6 +4,27 @@ Write-Host '=== Local Stack Smoke Test ===' -ForegroundColor Cyan
 Write-Host 'Validating backend, Qdrant, and frontend integration.' -ForegroundColor Gray
 Write-Host ''
 
+function Read-DotEnvValue {
+    param(
+        [string]$Path,
+        [string]$Name
+    )
+
+    if (-not (Test-Path $Path)) {
+        return $null
+    }
+
+    $line = Get-Content -Path $Path |
+        Where-Object { $_ -match "^\s*$([regex]::Escape($Name))\s*=" } |
+        Select-Object -First 1
+
+    if (-not $line) {
+        return $null
+    }
+
+    return (($line -split '=', 2)[1]).Trim().Trim('"').Trim("'")
+}
+
 # Test 1: Qdrant health
 Write-Host '[1/4] Checking Qdrant (localhost:6333)...' -ForegroundColor Yellow
 try {
@@ -24,28 +45,44 @@ try {
     exit 1
 }
 
-# Test 3: Backend retrieval endpoint (smoke test with fallback)
-Write-Host '[3/4] Testing Backend /api/retrieval endpoint...' -ForegroundColor Yellow
+# Test 3: Backend retrieval endpoints (smoke test with fallback)
+Write-Host '[3/4] Testing Backend /retrieval and /api/retrieval endpoints...' -ForegroundColor Yellow
 try {
+    $retrievalPayload = (ConvertTo-Json @{
+        query = 'test query'
+        retrieval_setting = @{
+            top_k = 5
+            score_threshold = 0.0
+        }
+    })
+
+    $backendEnvPath = Join-Path $PSScriptRoot '..\Backend\.env'
+    $externalApiKey = Read-DotEnvValue -Path $backendEnvPath -Name 'DIFY_EXTERNAL_API_KEY'
+    $difyHeaders = @{'Content-Type' = 'application/json'}
+    if ($externalApiKey) {
+        $difyHeaders['Authorization'] = "Bearer $externalApiKey"
+    }
+
+    $difyRetrievalResponse = Invoke-RestMethod -Method Post `
+        -Uri 'http://localhost:8000/retrieval' `
+        -Headers $difyHeaders `
+        -Body $retrievalPayload `
+        -TimeoutSec 5
+
     $retrievalResponse = Invoke-RestMethod -Method Post `
         -Uri 'http://localhost:8000/api/retrieval' `
         -Headers @{'Content-Type' = 'application/json'} `
-        -Body (ConvertTo-Json @{
-            query = 'test query'
-            retrieval_setting = @{
-                top_k = 5
-                score_threshold = 0.0
-            }
-        }) `
+        -Body $retrievalPayload `
         -TimeoutSec 5
     
-    if ($retrievalResponse -and $retrievalResponse.records) {
+    if ($difyRetrievalResponse -and $difyRetrievalResponse.records -and $retrievalResponse -and $retrievalResponse.records) {
+        Write-Host "  [OK] Backend /retrieval works (returned $($difyRetrievalResponse.records.Count) records)" -ForegroundColor Green
         Write-Host "  [OK] Backend /api/retrieval works (returned $($retrievalResponse.records.Count) records)" -ForegroundColor Green
     } else {
-        Write-Host '  [OK] Backend /api/retrieval endpoint accessible (fallback mode)' -ForegroundColor Green
+        Write-Host '  [OK] Backend retrieval endpoints are accessible (fallback mode)' -ForegroundColor Green
     }
 } catch {
-    Write-Host '  [FAIL] Backend /api/retrieval failed. Check backend logs.' -ForegroundColor Red
+    Write-Host '  [FAIL] Backend retrieval endpoint check failed. Check backend logs.' -ForegroundColor Red
     exit 1
 }
 

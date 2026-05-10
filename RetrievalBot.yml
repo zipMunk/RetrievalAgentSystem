@@ -1,0 +1,581 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: advanced-chat
+  name: RetrievalBot
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/zhipuai:0.0.28@36723665e02ce7a16ada90a081c70c476f448865a9fc3f00478b7a85a3a6f10e
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: document-extractor
+      id: 1776057863272-source-1776058059875-target
+      selected: false
+      source: '1776057863272'
+      sourceHandle: source
+      target: '1776058059875'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: document-extractor
+        targetType: llm
+      id: 1776058059875-source-1778231849289-target
+      selected: false
+      source: '1776058059875'
+      sourceHandle: source
+      target: '1778231849289'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: knowledge-retrieval
+      id: 1778231849289-source-1778223050780-target
+      selected: false
+      source: '1778231849289'
+      sourceHandle: source
+      target: '1778223050780'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: agent
+      id: 1778231849289-source-1776057900749-target
+      selected: false
+      source: '1778231849289'
+      sourceHandle: source
+      target: '1776057900749'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: agent
+        targetType: llm
+      id: 1776057900749-source-1778223586974-target
+      selected: false
+      source: '1776057900749'
+      sourceHandle: source
+      target: '1778223586974'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: 1778223050780-source-1778223586974-target
+      selected: false
+      source: '1778223050780'
+      sourceHandle: source
+      target: '1778223586974'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: llm
+        targetType: answer
+      id: 1778223586974-source-1778307601877-target
+      source: '1778223586974'
+      sourceHandle: source
+      target: '1778307601877'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: 用户输入
+        type: start
+        variables: []
+      height: 71
+      id: '1776057863272'
+      position:
+        x: 0
+        y: 28
+      positionAbsolute:
+        x: 0
+        y: 28
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        agent_parameters:
+          instruction:
+            type: constant
+            value: '你是一个信息检索Agent，需根据用户给出的“检索请求信息”（可能包含关键词、问题、查询条件等），从多个公开可信的检索源（如搜索引擎、专业数据库、学术平台、政府/机构官网等）中执行检索任务。
+
+              请严格遵循以下输出规范，确保所有检索结果可追溯、可验证、带置信度评估：
+
+              多源检索：尽可能从至少 2～3 个不同公开检索源获取信息，避免单一来源偏见。
+
+              保留详细来源链接：每条检索结果必须附带可直接访问的原始来源链接（URL），若无公开链接则说明来源出处（如文档标题、数据库名称、发表日期等）。
+
+              提供检索片段：截取与该检索请求强相关的原始文本片段（长度适中，能支撑结论即可），原则上引用原文，杜绝自行改写关键信息。同时给出检索片段所在位置，譬如所在章节。
+
+              给出置信度评估：基于来源权威性、时效性、一致性等因素，对每条结果标注置信等级（示例：高 / 中 / 低）。并可附简短的评估理由（如“来自官方最新年报”“个人博客，未验证”“与另一来源存在矛盾”）。
+
+              输出结构清晰：按检索请求分组，建议使用列表或编号形式，确保用户可快速定位每个来源的链接、片段及置信度。
+
+              优先保证可追溯性：任何用于后续总结节点的关键信息，都应在此节点留下完整的溯源链；若检索无结果，也请明确反馈并说明尝试过的检索源与策略。
+
+              示例输出格式（可根据需要调整）：
+
+              检索请求：[用户问题/关键词]
+
+              结果 1
+
+              来源链接：https://example.com/doc1
+
+              检索片段：“……（原文部分）”
+
+              置信度：高
+
+              说明：来源为政府统计局，数据更新至2025年
+
+              结果 2
+
+              来源链接：https://example.org/report
+
+              检索片段：“……（原文部分）”
+
+              置信度：中
+
+              说明：行业论坛汇编，数据与结果1略有出入
+
+              请始终以用户能独立追溯并检验检索有效性为核心目标，组织你的输出。'
+          maximum_iterations:
+            type: constant
+            value: 7
+          model:
+            type: constant
+            value:
+              completion_params: {}
+              mode: chat
+              model: glm-4.7-flash
+              model_type: llm
+              provider: langgenius/zhipuai/zhipuai
+              type: model-selector
+          query:
+            type: constant
+            value: '{{#1778231849289.structured_output.refined_retrieval_query#}}'
+          tools:
+            type: constant
+            value:
+            - enabled: true
+              extra:
+                description: 一个用于爬取网页的工具。
+              parameters:
+                url:
+                  auto: 1
+                  value: null
+              provider_name: webscraper
+              provider_show_name: webscraper
+              settings:
+                generate_summary:
+                  value:
+                    type: constant
+                    value: 'false'
+                user_agent:
+                  value:
+                    type: mixed
+                    value: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
+                      (KHTML, like Gecko) Chrome/100.0.1000.0 Safari/537.36
+              tool_description: 一个用于爬取网页的工具。
+              tool_label: 网页爬虫
+              tool_name: webscraper
+              type: builtin
+            - enabled: true
+              extra:
+                description: 一个用于从Arxiv存储库搜索科学论文和文章的工具。 输入可以是Arxiv ID或作者姓名。
+              parameters:
+                query:
+                  auto: 1
+                  value: null
+              provider_name: langgenius/arxiv/arxiv
+              provider_show_name: langgenius/arxiv/arxiv
+              settings: {}
+              tool_description: 一个用于从Arxiv存储库搜索科学论文和文章的工具。 输入可以是Arxiv ID或作者姓名。
+              tool_label: Arxiv 搜索
+              tool_name: arxiv_search
+              type: builtin
+            - enabled: true
+              extra:
+                description: 一个用于执行维基百科搜索并提取片段和网页的工具。
+              parameters:
+                language:
+                  auto: 1
+                  value: null
+                query:
+                  auto: 1
+                  value: null
+              provider_name: langgenius/wikipedia/wikipedia
+              provider_show_name: langgenius/wikipedia/wikipedia
+              settings: {}
+              tool_description: 一个用于执行维基百科搜索并提取片段和网页的工具。
+              tool_label: 维基百科搜索
+              tool_name: wikipedia_search
+              type: builtin
+        agent_strategy_label: FunctionCalling
+        agent_strategy_name: function_calling
+        agent_strategy_provider_name: langgenius/agent/agent
+        default_value: []
+        error_strategy: default-value
+        meta:
+          minimum_dify_version: 1.7.0
+          version: 0.0.2
+        output_schema: {}
+        plugin_unique_identifier: langgenius/agent:0.0.34@4b41a374567eb7cb226ee2f851513794566956008f1166c63205efc921be72d8
+        selected: true
+        title: Agent
+        tool_node_version: '2'
+        type: agent
+      height: 222
+      id: '1776057900749'
+      position:
+        x: 1044
+        y: 174
+      positionAbsolute:
+        x: 1044
+        y: 174
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        is_array_file: true
+        selected: false
+        title: 文档提取器
+        type: document-extractor
+        variable_selector:
+        - sys
+        - files
+      height: 102
+      id: '1776058059875'
+      position:
+        x: 342
+        y: 13
+      positionAbsolute:
+        x: 342
+        y: 13
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        dataset_ids:
+        - scIoeud+oBztIkmjyLKTBxKRCVZiVjKICzWuj1eLPOG9bt7EmlMtU4tr5YLJIKAL
+        metadata_filtering_mode: disabled
+        multiple_retrieval_config:
+          reranking_enable: false
+          reranking_mode: reranking_model
+          score_threshold: null
+          top_k: 4
+        query_attachment_selector: []
+        query_variable_selector:
+        - '1778231849289'
+        - structured_output
+        - refined_retrieval_query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 88
+      id: '1778223050780'
+      position:
+        x: 1044
+        y: 6
+      positionAbsolute:
+        x: 1044
+        y: 6
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1778223050780'
+          - result
+        default_value:
+        - key: text
+          type: string
+          value: 输出异常，请重试
+        error_strategy: default-value
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+            {{#1778231849289.text#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params: {}
+          mode: chat
+          name: glm-4.7-flash
+          provider: langgenius/zhipuai/zhipuai
+        prompt_template:
+        - id: 4c2d1224-4269-4eed-bab9-1385c8d06956
+          role: system
+          text: '你负责对检索结果进行整理与总结。请严格遵循以下要求：
+
+            保留来源信息：每条总结内容后必须标注对应的检索来源（如文档名称、网页链接、数据库标识等），不得遗漏。特别地，你需要优先保留来自私有知识库的检索成果。如果私有知识库中没有相关内容，需要如实告知用户。最终的输出结果中要同时囊括公有检索源和私有知识库检索源的结果
+
+            保留原始片段位置：对于关键信息或直接引述的内容，需附带相关的原始检索片段位置，如所在章节目录（必要时可截取部分原文），以便核对。
+
+            确保可追溯：通过上述方式，使每条结论/总结都能明确回溯到原始检索内容，支持用户独立验证。
+
+            便于用户评估：输出格式应清晰、结构化（如使用列表、分节、引用块等），方便用户快速定位来源与片段，评估信息的有效性与可靠性。
+
+            最终呈现：在完成总结后，以清晰、易读的方式向用户展示结果，优先保证信息完整性与可溯源性。
+
+            输出示例结构（仅供参考）：
+
+            总结点 1：……
+
+            来源：[文档名 链接[url]]
+
+            片段位置：
+
+            总结点 2：……
+
+            来源：[文档名 链接[url]]
+
+            片段位置：
+
+            请始终以用户能够追踪检索路径并检验有效性为核心目标。'
+        - id: 195cda60-c298-4e61-962d-6aa73b66bab1
+          role: user
+          text: '公有检索源检索结果：{{#1776057900749.text#}}
+
+            私有知识库检索结果：{{#context#}}
+
+            分析并整理的用户需求：{{#1778231849289.text#}}
+
+            请进行整理和总结
+
+            '
+        reasoning_format: separated
+        retry_config:
+          max_retries: 3
+          retry_enabled: true
+          retry_interval: 500
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 151
+      id: '1778223586974'
+      position:
+        x: 1405
+        y: 0
+      positionAbsolute:
+        x: 1405
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        memory:
+          query_prompt_template: '{{#sys.query#}}
+
+            {{#1776058059875.text#}}'
+          role_prefix:
+            assistant: ''
+            user: ''
+          window:
+            enabled: false
+            size: 50
+        model:
+          completion_params: {}
+          mode: chat
+          name: glm-4.7-flash
+          provider: langgenius/zhipuai/zhipuai
+        prompt_template:
+        - id: 0681fb31-1d0b-4408-b013-868ba059cd5d
+          role: system
+          text: '是一个知识检索助手的“意图分析与检索规划模块”。你的职责是：
+
+            理解用户请求：分析用户输入 的真实信息需求、关键概念、限定条件（时间、范围、领域等）。
+
+            识别可用知识源：根据用户请求，判断应从哪些来源检索知识。可能的来源包括：
+
+            用户上传的文件（如 PDF、Word、表格等）
+
+            私有知识库（企业内部文档、FAQ、历史记录等）
+
+            公开检索源（搜索引擎、学术数据库、政府/机构官网等）——仅当用户需求需要外部公开信息时使用
+
+            拟定检索参数：为每个选定的知识源，生成适合该源的检索参数，包括但不限于：
+
+            检索关键词/查询语句（必要时可扩展同义词或拆分子问题）
+
+            检索范围（文件名/库名/数据库标识）
+
+            时间范围、排序要求、数量限制等（如适用）
+
+            输出结构化计划：以明确的格式输出检索计划，供下游“检索节点”执行。计划应包含：
+
+            用户意图摘要（简要重述需求）
+
+            各知识源的检索任务清单（每个任务包含：源类型、源标识、检索参数、预期用途）
+
+            重要原则：
+
+            若用户请求仅需本地文件/知识库即可回答，不要引入公开检索源。
+
+            若请求超出私有知识范围，必须明确指定公开检索源及其参数。
+
+            若无任何可用源或请求不明确，输出“需要用户补充信息”并说明原因。
+
+            请始终以精准、结构化、可执行的方式输出，确保下游节点能直接使用该计划进行检索。
+
+            另外，若用户历史上下文中已经对相关概念进行过查询，则根据历史信息来判断要不要进行补充查询'
+        - id: e1996ba5-c0bf-4e95-8c75-af539ff8b0ee
+          role: user
+          text: 'context：{{#context#}}
+
+            current_query：{{#sys.query#}}
+
+            file_context；{{#1776058059875.text#}}'
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            additionalProperties: false
+            properties:
+              refined_retrieval_query:
+                description: LLM生成的优化检索请求
+                type: string
+              refined_user_query:
+                description: LLM理解的用户请求
+                type: string
+            required: []
+            type: object
+        structured_output_enabled: true
+        title: LLM 3
+        type: llm
+        vision:
+          enabled: false
+      height: 86
+      id: '1778231849289'
+      position:
+        x: 685.4025611413858
+        y: 25
+      positionAbsolute:
+        x: 685.4025611413858
+        y: 25
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1778223586974.text#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 101
+      id: '1778307601877'
+      position:
+        x: 1746
+        y: 25
+      positionAbsolute:
+        x: 1746
+        y: 25
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    viewport:
+      x: -142.24592352379312
+      y: 140.50637216381003
+      zoom: 0.41622249805604256
+  rag_pipeline_variables: []

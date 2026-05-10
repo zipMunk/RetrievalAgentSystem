@@ -1,0 +1,1401 @@
+[
+  {
+    "id": "ad8873f2d98640a29bb9bfec73b004b2",
+    "title": "New Session",
+    "created_at": "2026-05-09T09:32:33.304469+00:00",
+    "updated_at": "2026-05-09T09:32:33.304469+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "review-session",
+    "client_session_id": "review-session",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T10:28:25.942788+00:00",
+    "updated_at": "2026-05-09T10:28:25.946796+00:00",
+    "message_count": 2
+  },
+  {
+    "id": "8e6f64b1-f25b-4cf6-9895-dd45b1675293",
+    "client_session_id": "8e6f64b1-f25b-4cf6-9895-dd45b1675293",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T14:36:09.941071+00:00",
+    "updated_at": "2026-05-09T14:36:09.941071+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "1d41c0c7-5ff9-4ed8-ba30-530467328d70",
+    "client_session_id": "1d41c0c7-5ff9-4ed8-ba30-530467328d70",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T14:38:16.383142+00:00",
+    "updated_at": "2026-05-09T14:38:16.383142+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "5a8a22cf-c3ed-47e0-965f-67de892225cf",
+    "client_session_id": "5a8a22cf-c3ed-47e0-965f-67de892225cf",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T14:38:16.411927+00:00",
+    "updated_at": "2026-05-09T14:38:16.411927+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "16f62238504e4016959c8bd976f3ba55",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:38:16.768884+00:00",
+    "updated_at": "2026-05-09T14:38:16.769887+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "a6cf213a62ac43cabb82327802e24c16",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:38:17.101926+00:00",
+    "updated_at": "2026-05-09T14:38:17.101926+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "1f9b2d60-fa49-492f-a643-3da2d270597b",
+    "client_session_id": "1f9b2d60-fa49-492f-a643-3da2d270597b",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T14:39:40.664806+00:00",
+    "updated_at": "2026-05-09T14:39:40.664806+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "ceb0de65-d001-4625-9a10-4f73ed85a14a",
+    "client_session_id": "ceb0de65-d001-4625-9a10-4f73ed85a14a",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T14:39:40.692324+00:00",
+    "updated_at": "2026-05-09T14:39:40.692324+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "ae06e941b25a4180a399debf1bbb70e9",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:39:41.279016+00:00",
+    "updated_at": "2026-05-09T14:39:41.281283+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "7d1cdb847ce142df8316c6e7a4839095",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:39:41.639831+00:00",
+    "updated_at": "2026-05-09T14:39:41.640832+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "e8474588eb094002aa978d78ef7ef3c6",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:39:47.512716+00:00",
+    "updated_at": "2026-05-09T14:39:47.513717+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "4f1bd00e-b017-4ddb-85b7-8fcca1a82e03",
+    "client_session_id": "4f1bd00e-b017-4ddb-85b7-8fcca1a82e03",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T14:40:23.081040+00:00",
+    "updated_at": "2026-05-09T14:40:23.081040+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "e67d101faf0747b09591d09cd07482c1",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:40:23.640671+00:00",
+    "updated_at": "2026-05-09T14:40:23.641671+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "b3e04841b8664cff865c3703e10b8390",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:40:23.978316+00:00",
+    "updated_at": "2026-05-09T14:40:23.979321+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "f27be320-f13d-4df7-a9ff-932a7a020538",
+    "client_session_id": "f27be320-f13d-4df7-a9ff-932a7a020538",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T14:45:09.884387+00:00",
+    "updated_at": "2026-05-09T14:45:09.884387+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "b197b6b3-de83-4e0e-9ba2-b1300a599bc5",
+    "client_session_id": "b197b6b3-de83-4e0e-9ba2-b1300a599bc5",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T14:45:09.909731+00:00",
+    "updated_at": "2026-05-09T14:45:09.909731+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "18650f429ed04cb79dede5cc4b5d16aa",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:45:10.652765+00:00",
+    "updated_at": "2026-05-09T14:45:10.653764+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "73ae3d95982b44d4b7c38506a3a55caf",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:45:11.029275+00:00",
+    "updated_at": "2026-05-09T14:45:11.030274+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "29bcaebffeb242019d96c0b6b9fd1d5d",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:45:11.803413+00:00",
+    "updated_at": "2026-05-09T14:45:11.804411+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "580633ce-7421-4195-83e3-407536c4cd41",
+    "client_session_id": "580633ce-7421-4195-83e3-407536c4cd41",
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:45:26.899441+00:00",
+    "updated_at": "2026-05-10T03:47:33.366466+00:00",
+    "message_count": 8
+  },
+  {
+    "id": "545cac57fe9b4c418538a9acf7068d7a",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:45:27.382434+00:00",
+    "updated_at": "2026-05-09T14:45:27.382434+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "18546df273554225a7b559e33e11f8ac",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:45:27.753052+00:00",
+    "updated_at": "2026-05-09T14:45:27.754049+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "321e1dce40ac40b28ecc348fbb5301fd",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:45:31.545811+00:00",
+    "updated_at": "2026-05-09T14:46:08.177884+00:00",
+    "message_count": 2
+  },
+  {
+    "id": "d8e4f612c51c40bfa46fefa817d8b349",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:46:08.240293+00:00",
+    "updated_at": "2026-05-09T14:46:08.242293+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "04c5006720b145c8ba1c92b603fa55e4",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:46:12.177864+00:00",
+    "updated_at": "2026-05-09T14:46:12.178864+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "990d0b3ca91341258ab1d885ffe58a13",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:48:25.128418+00:00",
+    "updated_at": "2026-05-09T14:48:25.129428+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "79422c38e34b4a72befb0dd8e4355fa6",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:48:25.612067+00:00",
+    "updated_at": "2026-05-09T14:48:25.614067+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "6c5645df766d4d97b98f782b7711168e",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:48:26.863790+00:00",
+    "updated_at": "2026-05-09T14:48:26.864790+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "0120903786ba4542b8d70f7884d02d7d",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:49:28.624610+00:00",
+    "updated_at": "2026-05-09T14:49:57.776510+00:00",
+    "message_count": 2
+  },
+  {
+    "id": "203a47da35d84b288d2f680c62cc232f",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:49:57.833684+00:00",
+    "updated_at": "2026-05-09T14:49:57.834685+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "4b87e94520e44488a07036cfb40e01a0",
+    "client_session_id": null,
+    "title": "新的对话",
+    "created_at": "2026-05-09T14:50:04.703722+00:00",
+    "updated_at": "2026-05-09T14:50:04.704722+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "963e7843-be13-445a-8b0b-da6abc502a5a",
+    "client_session_id": "963e7843-be13-445a-8b0b-da6abc502a5a",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T16:18:38.752653+00:00",
+    "updated_at": "2026-05-09T16:18:38.752653+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "bd70a7e9e81e4b13bcd56825732c4ac9",
+    "client_session_id": null,
+    "title": "debug-session",
+    "created_at": "2026-05-09T16:23:55.300300+00:00",
+    "updated_at": "2026-05-09T16:23:55.305317+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "fbd674ac-06ea-4663-9a97-6d22ab1cfada",
+    "client_session_id": "fbd674ac-06ea-4663-9a97-6d22ab1cfada",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T16:23:56.611975+00:00",
+    "updated_at": "2026-05-09T16:23:56.611975+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "05ca7e40-3805-4358-ba12-06293d72a24d",
+    "client_session_id": "05ca7e40-3805-4358-ba12-06293d72a24d",
+    "title": "debug-session-2",
+    "created_at": "2026-05-09T16:24:50.344483+00:00",
+    "updated_at": "2026-05-09T16:24:50.346486+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "b53b6113-9da1-4dfb-be2f-99af3c3fcbdb",
+    "client_session_id": "b53b6113-9da1-4dfb-be2f-99af3c3fcbdb",
+    "title": "post-fix-chat",
+    "created_at": "2026-05-09T16:26:06.247828+00:00",
+    "updated_at": "2026-05-09T16:26:06.250828+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "e4890910-5342-463a-a5ce-bc61d270ec23",
+    "client_session_id": "e4890910-5342-463a-a5ce-bc61d270ec23",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T16:41:39.649606+00:00",
+    "updated_at": "2026-05-09T16:41:39.649606+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "aa7dfea4-bb37-49a3-b2d4-4d84c848d309",
+    "client_session_id": "aa7dfea4-bb37-49a3-b2d4-4d84c848d309",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T16:41:39.712084+00:00",
+    "updated_at": "2026-05-09T16:41:39.712084+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "c3ca27d5-3ae6-496d-96f7-9781bdeb7a9f",
+    "client_session_id": "c3ca27d5-3ae6-496d-96f7-9781bdeb7a9f",
+    "title": "新的对话",
+    "created_at": "2026-05-09T16:41:40.263940+00:00",
+    "updated_at": "2026-05-09T16:41:40.266946+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "ac732846-b190-4ef3-8b91-9253d20c298f",
+    "client_session_id": "ac732846-b190-4ef3-8b91-9253d20c298f",
+    "title": "新的对话",
+    "created_at": "2026-05-09T16:41:40.595758+00:00",
+    "updated_at": "2026-05-09T16:41:40.598787+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "d136b37c-aca8-4b4a-941c-6c76ef24455c",
+    "client_session_id": "d136b37c-aca8-4b4a-941c-6c76ef24455c",
+    "title": "probe-502",
+    "created_at": "2026-05-09T16:42:55.925126+00:00",
+    "updated_at": "2026-05-09T16:42:55.926638+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "8069dafe-12cc-41b7-af4a-db953dd79eb3",
+    "client_session_id": "8069dafe-12cc-41b7-af4a-db953dd79eb3",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T16:42:56.003078+00:00",
+    "updated_at": "2026-05-09T16:42:56.003078+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "5b3fc254-d379-4497-ba5b-4a62d8061d8c",
+    "client_session_id": "5b3fc254-d379-4497-ba5b-4a62d8061d8c",
+    "title": "cookie-check",
+    "created_at": "2026-05-09T16:43:23.335397+00:00",
+    "updated_at": "2026-05-10T06:16:35.665354+00:00",
+    "message_count": 1
+  },
+  {
+    "id": "26cca03f-285e-4515-afd8-278dfb4d3277",
+    "client_session_id": "26cca03f-285e-4515-afd8-278dfb4d3277",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T16:43:48.994046+00:00",
+    "updated_at": "2026-05-09T16:43:48.994046+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "c864a218-8ca7-4bf7-9153-589b2f0359c1",
+    "client_session_id": "c864a218-8ca7-4bf7-9153-589b2f0359c1",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T16:43:49.032724+00:00",
+    "updated_at": "2026-05-09T16:43:49.032724+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "0f281a42-d52e-4bae-8259-ec1a556387bc",
+    "client_session_id": "0f281a42-d52e-4bae-8259-ec1a556387bc",
+    "title": "新的对话",
+    "created_at": "2026-05-09T16:43:49.506450+00:00",
+    "updated_at": "2026-05-09T16:43:49.508465+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "5fcec9ff-1d2d-418c-9411-c8c2f92159c1",
+    "client_session_id": "5fcec9ff-1d2d-418c-9411-c8c2f92159c1",
+    "title": "新的对话",
+    "created_at": "2026-05-09T16:43:49.849860+00:00",
+    "updated_at": "2026-05-09T16:43:49.852367+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "4c04e285-8086-46e1-b758-731518af41b1",
+    "client_session_id": "4c04e285-8086-46e1-b758-731518af41b1",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:26:29.882258+00:00",
+    "updated_at": "2026-05-09T17:26:29.882258+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "8213028c-ed02-46e2-9b87-620e47026ab5",
+    "client_session_id": "8213028c-ed02-46e2-9b87-620e47026ab5",
+    "title": "Codex Browser Test A",
+    "created_at": "2026-05-09T17:26:45.696393+00:00",
+    "updated_at": "2026-05-09T17:26:45.698394+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "5f2af4ddb38145a6924dedf579617e3d",
+    "client_session_id": null,
+    "title": "Direct Backend Test",
+    "created_at": "2026-05-09T17:26:45.767422+00:00",
+    "updated_at": "2026-05-09T17:26:45.769588+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "dc6224cb-c75b-433c-ab89-3ba08f3c9dfe",
+    "client_session_id": "dc6224cb-c75b-433c-ab89-3ba08f3c9dfe",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:27:58.206961+00:00",
+    "updated_at": "2026-05-09T17:27:58.206961+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "84a315ed-08f4-416e-aec5-7b449b7a2233",
+    "client_session_id": "84a315ed-08f4-416e-aec5-7b449b7a2233",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:27:58.265501+00:00",
+    "updated_at": "2026-05-09T17:27:58.265501+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "a45fd24a-d9eb-49c2-82c6-5827dad23a26",
+    "client_session_id": "a45fd24a-d9eb-49c2-82c6-5827dad23a26",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:27:59.017214+00:00",
+    "updated_at": "2026-05-09T17:27:59.020726+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "9d8266ff-3ebf-4f1f-b7eb-e2c979aceeae",
+    "client_session_id": "9d8266ff-3ebf-4f1f-b7eb-e2c979aceeae",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:27:59.442105+00:00",
+    "updated_at": "2026-05-09T17:27:59.443105+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "fac414cc-c433-4015-9438-c32ee453d126",
+    "client_session_id": "fac414cc-c433-4015-9438-c32ee453d126",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:28:53.960749+00:00",
+    "updated_at": "2026-05-09T17:28:53.960749+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "6dc0516b-7a1d-4d3d-930a-fe1e4db3a08b",
+    "client_session_id": "6dc0516b-7a1d-4d3d-930a-fe1e4db3a08b",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:28:53.995986+00:00",
+    "updated_at": "2026-05-09T17:28:53.995986+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "598e1424-c1ed-4156-9ad3-ddedffba9d88",
+    "client_session_id": "598e1424-c1ed-4156-9ad3-ddedffba9d88",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:28:54.469598+00:00",
+    "updated_at": "2026-05-09T17:28:54.471600+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "d5edb40f-e2cb-450f-91cd-f48ccd1189f4",
+    "client_session_id": "d5edb40f-e2cb-450f-91cd-f48ccd1189f4",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:28:54.949312+00:00",
+    "updated_at": "2026-05-09T17:28:54.951310+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "fcc309b4-baf6-40f1-8b98-d78700cb9fb2",
+    "client_session_id": "fcc309b4-baf6-40f1-8b98-d78700cb9fb2",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:30:36.427437+00:00",
+    "updated_at": "2026-05-09T17:30:36.427437+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "7c1e08f4-0978-4987-9dca-ab6842e28629",
+    "client_session_id": "7c1e08f4-0978-4987-9dca-ab6842e28629",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:30:36.453948+00:00",
+    "updated_at": "2026-05-09T17:30:36.453948+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "ba13078b-a39f-424f-99bd-184ceb5745b8",
+    "client_session_id": "ba13078b-a39f-424f-99bd-184ceb5745b8",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:30:36.901841+00:00",
+    "updated_at": "2026-05-09T17:30:36.903844+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "6a7869c9-16f4-47d9-a1be-47c2cf927317",
+    "client_session_id": "6a7869c9-16f4-47d9-a1be-47c2cf927317",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:30:37.410012+00:00",
+    "updated_at": "2026-05-09T17:30:38.457874+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "88931342-65fd-43ee-8eb0-7900e55127c2",
+    "client_session_id": "88931342-65fd-43ee-8eb0-7900e55127c2",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:31:42.807691+00:00",
+    "updated_at": "2026-05-09T17:31:42.807691+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "276362e7-2dbd-4ff5-bf36-c3e80a9ec005",
+    "client_session_id": "276362e7-2dbd-4ff5-bf36-c3e80a9ec005",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:31:42.842440+00:00",
+    "updated_at": "2026-05-09T17:31:42.842440+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "edabe1ee-83db-4dd8-952d-277988d0a373",
+    "client_session_id": "edabe1ee-83db-4dd8-952d-277988d0a373",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:31:43.283646+00:00",
+    "updated_at": "2026-05-09T17:31:43.285843+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "ec180383-6365-4790-ac75-f690598fd032",
+    "client_session_id": "ec180383-6365-4790-ac75-f690598fd032",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:31:44.458855+00:00",
+    "updated_at": "2026-05-09T17:31:44.461479+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "4ff65278-eb33-4f2c-8bae-09b3d7933e4d",
+    "client_session_id": "4ff65278-eb33-4f2c-8bae-09b3d7933e4d",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:32:08.902695+00:00",
+    "updated_at": "2026-05-09T17:32:08.902695+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "ed7e2aa2-ab99-4da0-bee9-a48ae85f6de1",
+    "client_session_id": "ed7e2aa2-ab99-4da0-bee9-a48ae85f6de1",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:32:08.931173+00:00",
+    "updated_at": "2026-05-09T17:32:08.931173+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "db1cf34e-fd7c-4bc1-8e7f-57cac5bbe894",
+    "client_session_id": "db1cf34e-fd7c-4bc1-8e7f-57cac5bbe894",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:32:09.402329+00:00",
+    "updated_at": "2026-05-09T17:32:09.404338+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "1d285f81-d83a-4448-b2e9-2503b079b6e3",
+    "client_session_id": "1d285f81-d83a-4448-b2e9-2503b079b6e3",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:32:09.742359+00:00",
+    "updated_at": "2026-05-09T17:32:10.293172+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "c29ca196-6c11-42c3-8782-22c467d60949",
+    "client_session_id": "c29ca196-6c11-42c3-8782-22c467d60949",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:32:52.446266+00:00",
+    "updated_at": "2026-05-09T17:32:52.446266+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "09199391-63e1-4019-978c-c20b3cf056d6",
+    "client_session_id": "09199391-63e1-4019-978c-c20b3cf056d6",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:32:52.473432+00:00",
+    "updated_at": "2026-05-09T17:32:52.473432+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "c8405c85-2256-4357-93f2-e14dcdffd8dd",
+    "client_session_id": "c8405c85-2256-4357-93f2-e14dcdffd8dd",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:32:52.900941+00:00",
+    "updated_at": "2026-05-09T17:32:52.902940+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "cfc518cf-2e4a-47d4-ae55-1f7e01902aa0",
+    "client_session_id": "cfc518cf-2e4a-47d4-ae55-1f7e01902aa0",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:32:53.234759+00:00",
+    "updated_at": "2026-05-09T17:32:54.192388+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "0cd10a3a-23cf-4c5c-a562-7abd98c47583",
+    "client_session_id": "0cd10a3a-23cf-4c5c-a562-7abd98c47583",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:33:53.210251+00:00",
+    "updated_at": "2026-05-09T17:33:53.210251+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "68e878ae-0709-4848-8067-10b6a85f7806",
+    "client_session_id": "68e878ae-0709-4848-8067-10b6a85f7806",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:34:17.538939+00:00",
+    "updated_at": "2026-05-09T17:34:17.538939+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "97cd56c2-aa16-4792-8f81-55c4f26c992c",
+    "client_session_id": "97cd56c2-aa16-4792-8f81-55c4f26c992c",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T17:34:17.564966+00:00",
+    "updated_at": "2026-05-09T17:34:17.564966+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "bd6e5acf-d570-4f08-a24e-cd4e51a3ca4f",
+    "client_session_id": "bd6e5acf-d570-4f08-a24e-cd4e51a3ca4f",
+    "title": "新的对话",
+    "created_at": "2026-05-09T17:34:18.391214+00:00",
+    "updated_at": "2026-05-09T17:34:18.393724+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "c08390ff-8b59-48c0-8e0e-1e2c36c54498",
+    "client_session_id": "c08390ff-8b59-48c0-8e0e-1e2c36c54498",
+    "title": "sse-probe",
+    "created_at": "2026-05-09T17:34:18.757619+00:00",
+    "updated_at": "2026-05-09T17:34:19.318853+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "2da49c1b-420f-4b6d-a15c-2c42ee316b06",
+    "client_session_id": "2da49c1b-420f-4b6d-a15c-2c42ee316b06",
+    "title": "probe-502-final",
+    "created_at": "2026-05-09T17:36:17.210495+00:00",
+    "updated_at": "2026-05-09T17:36:17.212496+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "probe-502-final",
+    "client_session_id": "probe-502-final",
+    "title": "probe-502-final",
+    "created_at": "2026-05-09T17:36:17.407008+00:00",
+    "updated_at": "2026-05-09T17:36:17.409010+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "b22fb48c-f298-478d-bda2-32bccb6c2481",
+    "client_session_id": "b22fb48c-f298-478d-bda2-32bccb6c2481",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T18:21:09.734346+00:00",
+    "updated_at": "2026-05-09T18:21:09.734346+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "a7b3f15d-e1c3-47d6-8de1-dbb03e782b91",
+    "client_session_id": "a7b3f15d-e1c3-47d6-8de1-dbb03e782b91",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T18:21:09.772080+00:00",
+    "updated_at": "2026-05-09T18:21:09.772080+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "b4ecb9b3-494a-4e20-acc7-e0378122af05",
+    "client_session_id": "b4ecb9b3-494a-4e20-acc7-e0378122af05",
+    "title": "新的对话",
+    "created_at": "2026-05-09T18:21:10.260588+00:00",
+    "updated_at": "2026-05-09T18:21:10.261594+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "c758b0dc-e664-4918-9b98-178fce9ff3d5",
+    "client_session_id": "c758b0dc-e664-4918-9b98-178fce9ff3d5",
+    "title": "新的对话",
+    "created_at": "2026-05-09T18:21:10.654476+00:00",
+    "updated_at": "2026-05-09T18:21:10.656475+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "88d4bedd-93ac-4641-b594-d2747e72cb50",
+    "client_session_id": "88d4bedd-93ac-4641-b594-d2747e72cb50",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T18:27:44.014230+00:00",
+    "updated_at": "2026-05-09T18:27:44.014230+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "f5f83752-b3fd-4058-b255-e0e0e12da362",
+    "client_session_id": "f5f83752-b3fd-4058-b255-e0e0e12da362",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T18:27:44.035415+00:00",
+    "updated_at": "2026-05-09T18:27:44.035415+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "a66e89d3-543f-45ac-8bd6-694fc334c0be",
+    "client_session_id": "a66e89d3-543f-45ac-8bd6-694fc334c0be",
+    "title": "新的对话",
+    "created_at": "2026-05-09T18:27:44.685933+00:00",
+    "updated_at": "2026-05-09T18:27:44.687940+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "35bed3e3-ca18-4bf7-81e1-d84f1070c294",
+    "client_session_id": "35bed3e3-ca18-4bf7-81e1-d84f1070c294",
+    "title": "新的对话",
+    "created_at": "2026-05-09T18:27:44.999320+00:00",
+    "updated_at": "2026-05-09T18:27:45.001320+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "04ec8a3c-a56e-4a93-a42e-b26bbf3b8f24",
+    "client_session_id": "04ec8a3c-a56e-4a93-a42e-b26bbf3b8f24",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T18:31:38.712838+00:00",
+    "updated_at": "2026-05-09T18:31:38.712838+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "1e9a664a-ede4-4102-8730-841111af1443",
+    "client_session_id": "1e9a664a-ede4-4102-8730-841111af1443",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T18:31:38.738553+00:00",
+    "updated_at": "2026-05-09T18:31:38.738553+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "355fccd7-b2f1-4be7-80ee-11f7f4b89ba4",
+    "client_session_id": "355fccd7-b2f1-4be7-80ee-11f7f4b89ba4",
+    "title": "新的对话",
+    "created_at": "2026-05-09T18:31:39.268119+00:00",
+    "updated_at": "2026-05-09T18:31:39.270120+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "4f0ac26c-2fc1-49ad-9882-8c0d5e557345",
+    "client_session_id": "4f0ac26c-2fc1-49ad-9882-8c0d5e557345",
+    "title": "新的对话",
+    "created_at": "2026-05-09T18:31:39.594961+00:00",
+    "updated_at": "2026-05-09T18:31:39.596728+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "eba5756f-a104-4f12-8086-7477efe959ae",
+    "client_session_id": "eba5756f-a104-4f12-8086-7477efe959ae",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T18:37:05.097350+00:00",
+    "updated_at": "2026-05-09T18:37:05.097350+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "b2468aa7-093e-4898-87fc-439e6b1b2484",
+    "client_session_id": "b2468aa7-093e-4898-87fc-439e6b1b2484",
+    "title": "probe",
+    "created_at": "2026-05-09T18:37:05.099349+00:00",
+    "updated_at": "2026-05-09T18:37:05.101867+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "a18a83c3-a686-4f21-9a1a-a396d21da075",
+    "client_session_id": "a18a83c3-a686-4f21-9a1a-a396d21da075",
+    "title": "probe-node",
+    "created_at": "2026-05-09T18:37:15.203694+00:00",
+    "updated_at": "2026-05-09T18:37:15.205697+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "63c2db33-9358-4841-8936-32ba431050d8",
+    "client_session_id": "63c2db33-9358-4841-8936-32ba431050d8",
+    "title": "py-probe-False",
+    "created_at": "2026-05-09T18:37:58.489311+00:00",
+    "updated_at": "2026-05-09T18:37:58.490313+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "8fc380cb-88c6-4453-a9c9-5f098e0035d4",
+    "client_session_id": "8fc380cb-88c6-4453-a9c9-5f098e0035d4",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T18:37:58.511352+00:00",
+    "updated_at": "2026-05-09T18:37:58.511352+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "a264bc26-f45b-4978-91e8-00541689506c",
+    "client_session_id": "a264bc26-f45b-4978-91e8-00541689506c",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T18:37:59.300474+00:00",
+    "updated_at": "2026-05-09T18:37:59.300474+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "daebdff0-580b-4c84-877f-0a0633b265d8",
+    "client_session_id": "daebdff0-580b-4c84-877f-0a0633b265d8",
+    "title": "Semantic Retrieval Thread",
+    "created_at": "2026-05-09T18:38:19.838307+00:00",
+    "updated_at": "2026-05-09T18:38:19.839306+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "04e0d61c-ab50-4122-8ca5-5ff2d8c15bf7",
+    "client_session_id": "04e0d61c-ab50-4122-8ca5-5ff2d8c15bf7",
+    "title": "422-probe",
+    "created_at": "2026-05-09T18:40:26.384284+00:00",
+    "updated_at": "2026-05-09T18:40:26.385926+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "02659ecd-fc82-42d7-9c2a-3a052cd1e81c",
+    "client_session_id": "02659ecd-fc82-42d7-9c2a-3a052cd1e81c",
+    "title": "message-probe",
+    "created_at": "2026-05-09T18:40:43.988913+00:00",
+    "updated_at": "2026-05-09T18:40:44.049612+00:00",
+    "message_count": 1
+  },
+  {
+    "id": "d9dc22b3-1d00-4b6b-9000-973ed6a04f55",
+    "client_session_id": "d9dc22b3-1d00-4b6b-9000-973ed6a04f55",
+    "title": "Backend RAG Thread",
+    "created_at": "2026-05-09T18:40:53.340580+00:00",
+    "updated_at": "2026-05-09T18:51:23.118762+00:00",
+    "message_count": 12
+  },
+  {
+    "id": "123b2f6c-103c-4933-9830-4fcbeaa49d3d",
+    "client_session_id": "123b2f6c-103c-4933-9830-4fcbeaa49d3d",
+    "title": "export-probe",
+    "created_at": "2026-05-09T18:51:43.133253+00:00",
+    "updated_at": "2026-05-09T18:51:43.255411+00:00",
+    "message_count": 1
+  },
+  {
+    "id": "cf3218f6-d6e7-45f7-b613-6fadcd81e483",
+    "client_session_id": "cf3218f6-d6e7-45f7-b613-6fadcd81e483",
+    "title": "Backend RAG Thread",
+    "created_at": "2026-05-09T18:51:50.834688+00:00",
+    "updated_at": "2026-05-09T19:05:10.195225+00:00",
+    "message_count": 12
+  },
+  {
+    "id": "11bfc713-a4b7-4db4-a989-92276404d1a1",
+    "client_session_id": "11bfc713-a4b7-4db4-a989-92276404d1a1",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T19:06:11.044676+00:00",
+    "updated_at": "2026-05-09T19:06:11.044676+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "65b77a7f-84d4-4aff-818b-93a41ab717e5",
+    "client_session_id": "65b77a7f-84d4-4aff-818b-93a41ab717e5",
+    "title": "Backend RAG Thread",
+    "created_at": "2026-05-09T19:06:20.013506+00:00",
+    "updated_at": "2026-05-09T19:18:58.753326+00:00",
+    "message_count": 10
+  },
+  {
+    "id": "b9c01cf7-9740-4519-b387-8a2ba2c5108b",
+    "client_session_id": "b9c01cf7-9740-4519-b387-8a2ba2c5108b",
+    "title": "detail-probe",
+    "created_at": "2026-05-09T19:27:55.776667+00:00",
+    "updated_at": "2026-05-09T19:27:55.833984+00:00",
+    "message_count": 1
+  },
+  {
+    "id": "e7742175-80f6-4cc1-8781-a1f20fa4b23b",
+    "client_session_id": "e7742175-80f6-4cc1-8781-a1f20fa4b23b",
+    "title": "Backend RAG Thread",
+    "created_at": "2026-05-09T19:28:06.066216+00:00",
+    "updated_at": "2026-05-09T19:34:09.721419+00:00",
+    "message_count": 8
+  },
+  {
+    "id": "84cb9a49-4f4e-4c11-9623-2987a98c8c36",
+    "client_session_id": "84cb9a49-4f4e-4c11-9623-2987a98c8c36",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T19:34:33.850057+00:00",
+    "updated_at": "2026-05-09T19:34:33.850057+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "698420e6-124f-4712-9cb4-aacf5d8e452b",
+    "client_session_id": "698420e6-124f-4712-9cb4-aacf5d8e452b",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T19:34:33.871764+00:00",
+    "updated_at": "2026-05-09T19:34:33.871764+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "3999612e-c6b5-4af1-a1f8-e42660652616",
+    "client_session_id": "3999612e-c6b5-4af1-a1f8-e42660652616",
+    "title": "新的对话",
+    "created_at": "2026-05-09T19:34:34.511978+00:00",
+    "updated_at": "2026-05-09T19:34:34.514292+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "f6b043e3-6b59-4b57-88b5-46fa7ef654ae",
+    "client_session_id": "f6b043e3-6b59-4b57-88b5-46fa7ef654ae",
+    "title": "新的对话",
+    "created_at": "2026-05-09T19:34:34.865149+00:00",
+    "updated_at": "2026-05-09T19:34:35.467801+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "557538a7-0bdf-4579-a4ae-41e75324c6fd",
+    "client_session_id": "557538a7-0bdf-4579-a4ae-41e75324c6fd",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T19:34:54.973642+00:00",
+    "updated_at": "2026-05-09T19:34:54.973642+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "42e5244f-ac1f-4a7d-84da-ab9e79742805",
+    "client_session_id": "42e5244f-ac1f-4a7d-84da-ab9e79742805",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T19:34:54.995323+00:00",
+    "updated_at": "2026-05-09T19:34:54.995323+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "034fc8a8-8681-48e2-9697-c8f43e72986b",
+    "client_session_id": "034fc8a8-8681-48e2-9697-c8f43e72986b",
+    "title": "新的对话",
+    "created_at": "2026-05-09T19:34:55.434901+00:00",
+    "updated_at": "2026-05-09T19:34:55.436899+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "4903edea-edb7-4ef6-a619-378d8ce3c237",
+    "client_session_id": "4903edea-edb7-4ef6-a619-378d8ce3c237",
+    "title": "新的对话",
+    "created_at": "2026-05-09T19:34:55.807910+00:00",
+    "updated_at": "2026-05-09T19:40:13.066244+00:00",
+    "message_count": 6
+  },
+  {
+    "id": "f8662950-43a0-4ec0-9af6-864a84aa8646",
+    "client_session_id": "f8662950-43a0-4ec0-9af6-864a84aa8646",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T19:41:06.562231+00:00",
+    "updated_at": "2026-05-09T19:41:06.562231+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "7a1fcd4a-3b17-4f4a-ad3a-834c12977390",
+    "client_session_id": "7a1fcd4a-3b17-4f4a-ad3a-834c12977390",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T19:41:27.378518+00:00",
+    "updated_at": "2026-05-09T19:41:27.378518+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "b995ad8a-d0d8-4009-951e-cad9b1191b6a",
+    "client_session_id": "b995ad8a-d0d8-4009-951e-cad9b1191b6a",
+    "title": "Browser Session",
+    "created_at": "2026-05-09T19:41:27.409351+00:00",
+    "updated_at": "2026-05-09T19:41:27.409351+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "294d1258-c759-4e35-a526-c2319bf8577c",
+    "client_session_id": "294d1258-c759-4e35-a526-c2319bf8577c",
+    "title": "新的对话",
+    "created_at": "2026-05-09T19:41:27.881937+00:00",
+    "updated_at": "2026-05-09T19:41:27.883937+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "34c0f799-70d1-4d7d-af4c-49fe7c6868e1",
+    "client_session_id": "34c0f799-70d1-4d7d-af4c-49fe7c6868e1",
+    "title": "新的对话",
+    "created_at": "2026-05-09T19:41:28.206132+00:00",
+    "updated_at": "2026-05-09T19:49:57.192148+00:00",
+    "message_count": 6
+  },
+  {
+    "id": "0e22b30d-264b-46ec-b31d-5c807394b6f1",
+    "client_session_id": "0e22b30d-264b-46ec-b31d-5c807394b6f1",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T03:00:21.105879+00:00",
+    "updated_at": "2026-05-10T03:00:21.105879+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "87306643-0506-44a6-aaf6-c9e5be683524",
+    "client_session_id": "87306643-0506-44a6-aaf6-c9e5be683524",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T03:00:21.147889+00:00",
+    "updated_at": "2026-05-10T03:00:21.147889+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "eefaa9a4-fd32-46ab-b963-22dbb4bf946f",
+    "client_session_id": "eefaa9a4-fd32-46ab-b963-22dbb4bf946f",
+    "title": "新的对话",
+    "created_at": "2026-05-10T03:00:21.865811+00:00",
+    "updated_at": "2026-05-10T03:00:21.867809+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "28a565a7-861f-4469-8bfc-d4ec60ced910",
+    "client_session_id": "28a565a7-861f-4469-8bfc-d4ec60ced910",
+    "title": "新的对话",
+    "created_at": "2026-05-10T03:00:22.380218+00:00",
+    "updated_at": "2026-05-10T03:03:17.643580+00:00",
+    "message_count": 2
+  },
+  {
+    "id": "debug-session",
+    "client_session_id": "debug-session",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:08:26.606520+00:00",
+    "updated_at": "2026-05-10T04:08:26.606520+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "67d5aab4dcf842ddb3ecd6196aeb8f8f",
+    "client_session_id": null,
+    "title": "Debug New Chat",
+    "created_at": "2026-05-10T04:08:39.064183+00:00",
+    "updated_at": "2026-05-10T04:08:39.066411+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "160e41bc-2699-4fa6-99d5-f89e3be39c97",
+    "client_session_id": "160e41bc-2699-4fa6-99d5-f89e3be39c97",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:21:09.735525+00:00",
+    "updated_at": "2026-05-10T04:21:09.735525+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "2dff1055-3652-40a3-ac82-3da0315d36bf",
+    "client_session_id": "2dff1055-3652-40a3-ac82-3da0315d36bf",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:21:45.766747+00:00",
+    "updated_at": "2026-05-10T04:21:45.766747+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "3999351a-580f-41dd-a1db-b2789faa510a",
+    "client_session_id": "3999351a-580f-41dd-a1db-b2789faa510a",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:21:45.793171+00:00",
+    "updated_at": "2026-05-10T04:21:45.793171+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "f33d186e-13bb-4ec8-8c80-5711bfc950b3",
+    "client_session_id": "f33d186e-13bb-4ec8-8c80-5711bfc950b3",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:21:46.218541+00:00",
+    "updated_at": "2026-05-10T04:21:46.220536+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "7f639b09-4a44-4cfb-986c-c9ced9255a05",
+    "client_session_id": "7f639b09-4a44-4cfb-986c-c9ced9255a05",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:21:46.587419+00:00",
+    "updated_at": "2026-05-10T04:21:46.590419+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "12f6ad7a-85f9-4378-a4dd-0c5729d0a88c",
+    "client_session_id": "12f6ad7a-85f9-4378-a4dd-0c5729d0a88c",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:21:56.912183+00:00",
+    "updated_at": "2026-05-10T04:21:56.912183+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "ce4d315d-809b-4107-a308-14e10dd27f7f",
+    "client_session_id": "ce4d315d-809b-4107-a308-14e10dd27f7f",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:21:56.934192+00:00",
+    "updated_at": "2026-05-10T04:21:56.934192+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "040bfd70-e408-4ca6-9553-9ad00cc9a3a6",
+    "client_session_id": "040bfd70-e408-4ca6-9553-9ad00cc9a3a6",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:21:57.339054+00:00",
+    "updated_at": "2026-05-10T04:21:57.341057+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "902f6c9e-c00c-469e-9fb0-c34bce56d887",
+    "client_session_id": "902f6c9e-c00c-469e-9fb0-c34bce56d887",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:21:57.658879+00:00",
+    "updated_at": "2026-05-10T04:21:57.660878+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "81f4c902-5ed4-4266-a08a-5539eb49aeeb",
+    "client_session_id": "81f4c902-5ed4-4266-a08a-5539eb49aeeb",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:22:31.200543+00:00",
+    "updated_at": "2026-05-10T04:22:31.200543+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "c8531882-9c3b-4f7c-898d-aee32535f552",
+    "client_session_id": "c8531882-9c3b-4f7c-898d-aee32535f552",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:22:31.227714+00:00",
+    "updated_at": "2026-05-10T04:22:31.227714+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "74615290-adeb-4d11-af93-15786bf2f125",
+    "client_session_id": "74615290-adeb-4d11-af93-15786bf2f125",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:22:31.660176+00:00",
+    "updated_at": "2026-05-10T04:22:31.662179+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "1465fdb6-b002-428d-9d51-aae93a083809",
+    "client_session_id": "1465fdb6-b002-428d-9d51-aae93a083809",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:22:32.013862+00:00",
+    "updated_at": "2026-05-10T04:22:32.015863+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "dc827007-049a-448a-bf8a-8eb1b578c8c8",
+    "client_session_id": "dc827007-049a-448a-bf8a-8eb1b578c8c8",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:23:51.395901+00:00",
+    "updated_at": "2026-05-10T04:23:51.395901+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "28ba21b4-8e57-4d80-bb93-3f1521aeccbd",
+    "client_session_id": "28ba21b4-8e57-4d80-bb93-3f1521aeccbd",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:23:51.419039+00:00",
+    "updated_at": "2026-05-10T04:23:51.419039+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "d8e17005-d911-44a0-8a49-f88dd1924b07",
+    "client_session_id": "d8e17005-d911-44a0-8a49-f88dd1924b07",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:23:51.897067+00:00",
+    "updated_at": "2026-05-10T04:23:51.898067+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "0a6ddb36-0f28-49cd-924d-e13e599532db",
+    "client_session_id": "0a6ddb36-0f28-49cd-924d-e13e599532db",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:23:52.223838+00:00",
+    "updated_at": "2026-05-10T04:23:52.225838+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "2c7007b4-0476-486e-80fa-4780ae94c970",
+    "client_session_id": "2c7007b4-0476-486e-80fa-4780ae94c970",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:24:30.887250+00:00",
+    "updated_at": "2026-05-10T04:24:30.887250+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "27ff18d3-0464-4796-af68-0b2866710d30",
+    "client_session_id": "27ff18d3-0464-4796-af68-0b2866710d30",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:24:30.910967+00:00",
+    "updated_at": "2026-05-10T04:24:30.910967+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "36c38dfb-c270-4071-8073-808dd143f59a",
+    "client_session_id": "36c38dfb-c270-4071-8073-808dd143f59a",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:24:31.390412+00:00",
+    "updated_at": "2026-05-10T04:24:31.391413+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "0f8f9729-f494-4b91-8727-a65d935c8e17",
+    "client_session_id": "0f8f9729-f494-4b91-8727-a65d935c8e17",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:24:31.735051+00:00",
+    "updated_at": "2026-05-10T04:24:31.737051+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "ba6bf17d-d526-4b7e-a60c-9ea1378e3b01",
+    "client_session_id": "ba6bf17d-d526-4b7e-a60c-9ea1378e3b01",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:25:14.138556+00:00",
+    "updated_at": "2026-05-10T04:25:14.138556+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "d5b1a3bd-5518-4e19-966d-43c24cdae9d5",
+    "client_session_id": "d5b1a3bd-5518-4e19-966d-43c24cdae9d5",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:25:14.163725+00:00",
+    "updated_at": "2026-05-10T04:25:14.163725+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "1afea1ef-7fb0-40df-8630-70c15ab0a21e",
+    "client_session_id": "1afea1ef-7fb0-40df-8630-70c15ab0a21e",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:25:14.607042+00:00",
+    "updated_at": "2026-05-10T04:25:14.609042+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "ba8b9670-b6e1-492e-b38c-34dffe05507d",
+    "client_session_id": "ba8b9670-b6e1-492e-b38c-34dffe05507d",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:25:14.932371+00:00",
+    "updated_at": "2026-05-10T04:25:16.631787+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "6623362a-9bcb-4ebf-b022-b18070315f10",
+    "client_session_id": "6623362a-9bcb-4ebf-b022-b18070315f10",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:27:13.905640+00:00",
+    "updated_at": "2026-05-10T04:27:13.905640+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "91476883-4982-4410-a428-aeb55b1c1b9f",
+    "client_session_id": "91476883-4982-4410-a428-aeb55b1c1b9f",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:27:28.945226+00:00",
+    "updated_at": "2026-05-10T04:27:28.945226+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "7241915b-eca1-41d0-92af-0e222de07d45",
+    "client_session_id": "7241915b-eca1-41d0-92af-0e222de07d45",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:27:28.991019+00:00",
+    "updated_at": "2026-05-10T04:27:28.991019+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "e2d8e4bf-2ed8-4ff8-8791-e9d777cd778c",
+    "client_session_id": "e2d8e4bf-2ed8-4ff8-8791-e9d777cd778c",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:27:29.526257+00:00",
+    "updated_at": "2026-05-10T04:27:29.530257+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "31a638e8-ce06-47e1-a318-d36387d17041",
+    "client_session_id": "31a638e8-ce06-47e1-a318-d36387d17041",
+    "title": "新的对话",
+    "created_at": "2026-05-10T04:27:29.849979+00:00",
+    "updated_at": "2026-05-10T04:27:31.740501+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "9ff59731-ec25-4801-8a20-e9d65341fc81",
+    "client_session_id": "9ff59731-ec25-4801-8a20-e9d65341fc81",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T04:28:08.299010+00:00",
+    "updated_at": "2026-05-10T04:28:08.299010+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "73830e9d-8e28-43bd-ad95-f72e29f3965e",
+    "client_session_id": "73830e9d-8e28-43bd-ad95-f72e29f3965e",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T05:35:51.907224+00:00",
+    "updated_at": "2026-05-10T05:35:51.907224+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "5456bf8d-c46e-4fdf-95cf-9ae625870ea9",
+    "client_session_id": "5456bf8d-c46e-4fdf-95cf-9ae625870ea9",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T05:36:06.851649+00:00",
+    "updated_at": "2026-05-10T05:36:06.851649+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "edc2df43-2cf3-4002-b4af-716ddb6eec74",
+    "client_session_id": "edc2df43-2cf3-4002-b4af-716ddb6eec74",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T05:36:06.893552+00:00",
+    "updated_at": "2026-05-10T05:36:06.893552+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "09a3ab9c-0f7f-45b7-ac83-72e4fd46d639",
+    "client_session_id": "09a3ab9c-0f7f-45b7-ac83-72e4fd46d639",
+    "title": "新的对话",
+    "created_at": "2026-05-10T05:36:07.398782+00:00",
+    "updated_at": "2026-05-10T05:36:07.401779+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "9b841f2e-5a3f-43db-80b9-ef39445ecd08",
+    "client_session_id": "9b841f2e-5a3f-43db-80b9-ef39445ecd08",
+    "title": "新的对话",
+    "created_at": "2026-05-10T05:36:07.752475+00:00",
+    "updated_at": "2026-05-10T05:36:07.755476+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "bce1648e-662e-465d-a5fa-c185b1c0172e",
+    "client_session_id": "bce1648e-662e-465d-a5fa-c185b1c0172e",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T05:42:21.745667+00:00",
+    "updated_at": "2026-05-10T05:42:21.745667+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "8426e617-7481-4e5d-a2b3-cab1ebe82472",
+    "client_session_id": "8426e617-7481-4e5d-a2b3-cab1ebe82472",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T05:42:21.783074+00:00",
+    "updated_at": "2026-05-10T05:42:21.783074+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "3688871b-b9d3-475d-8081-5b9a10358aff",
+    "client_session_id": "3688871b-b9d3-475d-8081-5b9a10358aff",
+    "title": "新的对话",
+    "created_at": "2026-05-10T05:42:22.528832+00:00",
+    "updated_at": "2026-05-10T05:42:22.532346+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "ea1113a5-a931-467b-bab3-76d8c3d6bae7",
+    "client_session_id": "ea1113a5-a931-467b-bab3-76d8c3d6bae7",
+    "title": "新的对话",
+    "created_at": "2026-05-10T05:42:23.145918+00:00",
+    "updated_at": "2026-05-10T05:42:23.149431+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "2dec1305-ae1f-4800-b6ac-d9c75977d77b",
+    "client_session_id": "2dec1305-ae1f-4800-b6ac-d9c75977d77b",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T05:50:47.492105+00:00",
+    "updated_at": "2026-05-10T05:50:47.492105+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "57428f60-536e-4015-98ce-b4562636f48e",
+    "client_session_id": "57428f60-536e-4015-98ce-b4562636f48e",
+    "title": "Browser Session",
+    "created_at": "2026-05-10T05:50:47.546171+00:00",
+    "updated_at": "2026-05-10T05:50:47.546171+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "7192dc1d-29a8-48fe-afb4-cb74ea4f6b32",
+    "client_session_id": "7192dc1d-29a8-48fe-afb4-cb74ea4f6b32",
+    "title": "新的对话",
+    "created_at": "2026-05-10T05:50:48.145008+00:00",
+    "updated_at": "2026-05-10T05:50:48.149017+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "03d4170a-bd43-42a6-b93d-6ff66cf3e0c4",
+    "client_session_id": "03d4170a-bd43-42a6-b93d-6ff66cf3e0c4",
+    "title": "新的对话",
+    "created_at": "2026-05-10T05:50:48.529568+00:00",
+    "updated_at": "2026-05-10T05:50:48.532567+00:00",
+    "message_count": 0
+  },
+  {
+    "id": "delete-check-workspace",
+    "client_session_id": "delete-check-workspace",
+    "title": "Delete Check Workspace",
+    "created_at": "2026-05-10T06:07:17.624499+00:00",
+    "updated_at": "2026-05-10T06:07:17.686486+00:00",
+    "message_count": 1
+  },
+  {
+    "id": "local-default-workspace",
+    "client_session_id": "local-default-workspace",
+    "title": "默认本地工作区",
+    "created_at": "2026-05-10T06:28:29.042570+00:00",
+    "updated_at": "2026-05-10T08:51:03.423382+00:00",
+    "message_count": 21
+  }
+]

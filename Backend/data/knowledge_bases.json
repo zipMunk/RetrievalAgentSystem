@@ -1,0 +1,16 @@
+[
+  {
+    "id": "e4a65a18b41c48fa91e6477cece3a7c4",
+    "name": "软件工程 知识库",
+    "slug": "kb-76432f71",
+    "description": "",
+    "owner": "local",
+    "collection_name": "kb_kb-76432f71",
+    "document_count": 9,
+    "chunk_count": 1113,
+    "created_at": "2026-05-10T03:06:27.697121+00:00",
+    "updated_at": "2026-05-10T08:36:27.960335+00:00",
+    "last_ingested_at": "2026-05-10T08:36:27.960335+00:00",
+    "status": "ready"
+  }
+]

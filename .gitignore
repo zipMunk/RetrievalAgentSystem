@@ -32,6 +32,17 @@ venv/
 # Data
 qdrant_storage/
 dify/
+qdrant-data/
+
+# Intermediate artifacts
+Backend/test_outputs/
+my-app/test-results/
+docs/
+research_dify_chat_api/
+SoftwareEngineer-main/pdf/
+Backend/data/review_exports/
+Backend/scripts/__pycache__/
+Backend/scripts/assets/.cache/
 
 # Local ML models / weights (keep placeholder only)
 Backend/models/*

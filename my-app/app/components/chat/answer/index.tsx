@@ -188,8 +188,8 @@ const Answer: FC<IAnswerProps> = ({
             )}
         </div>
         <div className={`${s.answerWrap} max-w-[calc(100%-3rem)]`}>
-          <div className={`${s.answer} relative text-sm text-gray-900`}>
-            <div className={`ml-2 py-3 px-4 bg-gray-100 rounded-tr-2xl rounded-b-2xl ${workflowProcess && 'min-w-[480px]'}`}>
+            <div className='relative text-sm text-slate-900'>
+            <div className={`ml-2 rounded-[1.25rem] rounded-tl-md border border-white/90 bg-white/78 px-4 py-3 shadow-[0_14px_36px_rgba(15,23,42,0.06)] backdrop-blur ${workflowProcess && 'min-w-[480px]'}`}>
               {workflowProcess && (
                 <WorkflowProcess data={workflowProcess} hideInfo />
               )}

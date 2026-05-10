@@ -11,11 +11,27 @@ import type { AppInfo } from '@/types/app'
 import Button from '@/app/components/base/button'
 
 export const AppInfoComp: FC<{ siteInfo: AppInfo }> = ({ siteInfo }) => {
-  const { t } = useTranslation()
   return (
-    <div>
-      <div className='flex items-center py-2 text-xl font-medium text-gray-700 rounded-md'>👏 {t('app.common.welcome')} {siteInfo.title}</div>
-      <p className='text-sm text-gray-500'>{siteInfo.description}</p>
+    <div className='overflow-hidden rounded-[2rem] border border-white/80 bg-white/74 p-6 shadow-[0_22px_70px_rgba(15,23,42,0.08)] backdrop-blur-xl'>
+      <div className='inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800'>
+        <span className='h-2 w-2 rounded-full bg-emerald-500' />
+        新检索任务
+      </div>
+      <div className='mt-4 text-3xl font-black tracking-[-0.04em] text-slate-950'>向本地知识库发起一次可追溯检索</div>
+      <p className='mt-3 max-w-2xl text-sm leading-6 text-slate-600'>{siteInfo.description || '输入问题，系统会优先从本地知识库召回证据，再结合 Dify 工作流生成回答。'}</p>
+      <div className='mt-5 grid gap-3 pc:grid-cols-3'>
+        {[
+          ['01', '解析问题', '识别意图与上下文'],
+          ['02', '召回证据', '匹配本地向量知识库'],
+          ['03', '生成回答', '保留会话与引用链路'],
+        ].map(([step, title, desc]) => (
+          <div key={step} className='rounded-2xl border border-slate-100 bg-slate-50/80 p-4'>
+            <div className='text-[11px] font-black tracking-[0.18em] text-emerald-700'>{step}</div>
+            <div className='mt-2 text-sm font-black text-slate-900'>{title}</div>
+            <div className='mt-1 text-xs text-slate-500'>{desc}</div>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }

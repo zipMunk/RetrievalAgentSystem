@@ -9,8 +9,8 @@ import Toast from '@/app/components/base/toast'
 import Sidebar from '@/app/components/sidebar'
 import ConfigSence from '@/app/components/config-scence'
 import Header from '@/app/components/header'
-import { fetchAppParams, fetchChatList, fetchConversations, generationConversationName, sendChatMessage, updateFeedback } from '@/service'
-import type { ChatItem, ConversationItem, Feedbacktype, PromptConfig, VisionFile, VisionSettings } from '@/types/app'
+import { addMessageToSession, createSession, fetchAppParams, fetchSession, fetchSessions, mapSessionToConversationItem, sendChatMessage, updateFeedback, updateSession } from '@/service'
+import type { ChatItem, ConversationItem, Feedbacktype, PromptConfig, SessionMessageData, VisionFile, VisionSettings } from '@/types/app'
 import type { FileUpload } from '@/app/components/base/file-uploader-in-attachment/types'
 import { Resolution, TransferMethod, WorkflowRunningStatus } from '@/types/app'
 import Chat from '@/app/components/chat'
@@ -18,14 +18,26 @@ import { setLocaleOnClient } from '@/i18n/client'
 import useBreakpoints, { MediaType } from '@/hooks/use-breakpoints'
 import Loading from '@/app/components/base/loading'
 import { replaceVarWithValues, userInputsFormToPromptVariables } from '@/utils/prompt'
-import { getRetrieverResources, saveRetrieverResources } from '@/utils/retriever-resource-cache'
+import { saveRetrieverResources } from '@/utils/retriever-resource-cache'
 import AppUnavailable from '@/app/components/app-unavailable'
 import { APP_ID, APP_INFO, isShowPrompt, promptTemplate } from '@/config'
 import type { Annotation as AnnotationType } from '@/types/log'
-import { addFileInfos, sortAgentSorts } from '@/utils/tools'
+import { SupportUploadFileTypes } from '@/app/components/base/file-uploader-in-attachment/types'
 
 export interface IMainProps {
   params: any
+}
+
+const buildSessionTitleFromMessage = (message: string, fallbackTitle: string) => {
+  const normalized = message.trim().replace(/\s+/g, ' ')
+  if (!normalized) { return fallbackTitle }
+  return normalized.slice(0, 48)
+}
+
+const isDefaultConversationTitle = (title?: string | null) => {
+  if (!title) { return true }
+  const normalized = title.trim().toLowerCase()
+  return ['new chat', 'new conversation', 'new session', 'browser session', '新对话', '新的对话', '浏览器会话'].includes(normalized)
 }
 
 const Main: FC<IMainProps> = () => {
@@ -50,6 +62,17 @@ const Main: FC<IMainProps> = () => {
     transfer_methods: [TransferMethod.local_file],
   })
   const [fileConfig, setFileConfig] = useState<FileUpload | undefined>()
+  const defaultFileConfig: FileUpload = {
+    enabled: true,
+    allowed_file_types: [SupportUploadFileTypes.document, SupportUploadFileTypes.image],
+    allowed_file_upload_methods: [TransferMethod.local_file],
+    number_limits: 5,
+    fileUploadConfig: {
+      batch_count_limit: 5,
+      file_size_limit: 15,
+      workflow_file_upload_limit: 5,
+    },
+  }
 
   useEffect(() => {
     if (APP_INFO?.title) { document.title = `${APP_INFO.title} - Powered by Dify` }
@@ -84,14 +107,14 @@ const Main: FC<IMainProps> = () => {
   } = useConversation()
 
   const [conversationIdChangeBecauseOfNew, setConversationIdChangeBecauseOfNew, getConversationIdChangeBecauseOfNew] = useGetState(false)
+  const creatingConversationRef = useRef<Promise<ConversationItem | null> | null>(null)
   const [isChatStarted, { setTrue: setChatStarted, setFalse: setChatNotStarted }] = useBoolean(false)
   const handleStartChat = (inputs: Record<string, any>) => {
-    createNewChat()
-    setConversationIdChangeBecauseOfNew(true)
     setCurrInputs(inputs)
     setChatStarted()
-    // parse variables in introduction
-    setChatList(generateNewChatListWithOpenStatement('', inputs))
+    if (currConversationId === '-1') {
+      void createNewChat(inputs)
+    }
   }
   const hasSetInputs = (() => {
     if (!isNewConversation) { return true }
@@ -125,33 +148,24 @@ const Main: FC<IMainProps> = () => {
       setCurrInputs(notSyncToStateInputs)
     }
 
-    // update chat list of current conversation
+    // update chat list of current conversation from local session
     if (!isNewConversation && !conversationIdChangeBecauseOfNew && !isResponding) {
-      fetchChatList(currConversationId).then((res: any) => {
-        const { data } = res
+      fetchSession(currConversationId).then((session: any) => {
+        const messages: SessionMessageData[] = session?.messages || []
         const newChatList: ChatItem[] = generateNewChatListWithOpenStatement(notSyncToStateIntroduction, notSyncToStateInputs)
 
-        data.forEach((item: any) => {
+        messages.forEach((msg: SessionMessageData) => {
           newChatList.push({
-            id: `question-${item.id}`,
-            content: item.query,
-            isAnswer: false,
-            message_files: item.message_files?.filter((file: any) => file.belongs_to === 'user') || [],
-
+            id: msg.id,
+            content: msg.content,
+            isAnswer: msg.role === 'assistant',
+            message_files: [],
           })
-          newChatList.push({
-            id: item.id,
-            content: item.answer,
-            agent_thoughts: addFileInfos(item.agent_thoughts ? sortAgentSorts(item.agent_thoughts) : item.agent_thoughts, item.message_files),
-              feedback: item.feedback,
-              isAnswer: true,
-              message_files: item.message_files?.filter((file: any) => file.belongs_to === 'assistant') || [],
-              retriever_resources: item.retriever_resources?.length
-                ? item.retriever_resources
-                : getRetrieverResources(APP_ID, currConversationId, item.id),
-            })
         })
         setChatList(newChatList)
+      }).catch(() => {
+        // Session not found locally; fall back to empty chat list
+        setChatList(generateNewChatListWithOpenStatement(notSyncToStateIntroduction, notSyncToStateInputs))
       })
     }
 
@@ -159,15 +173,21 @@ const Main: FC<IMainProps> = () => {
   }
   useEffect(handleConversationSwitch, [currConversationId, inited])
 
-  const handleConversationIdChange = (id: string) => {
+  const handleConversationIdChange = async (id: string) => {
     if (id === '-1') {
-      createNewChat()
-      setConversationIdChangeBecauseOfNew(true)
-    }
-    else {
       setConversationIdChangeBecauseOfNew(false)
+      setCurrConversationId('-1', APP_ID, false)
+      setNewConversationInfo({
+        name: t('app.chat.newChatDefaultName'),
+        introduction: conversationIntroduction,
+        suggested_questions: suggestedQuestions,
+      })
+      setChatStarted()
+      setChatList(generateNewChatListWithOpenStatement('', currInputs))
+      hideSidebar()
+      return
     }
-    // trigger handleConversationSwitch
+    setConversationIdChangeBecauseOfNew(false)
     setCurrConversationId(id, APP_ID)
     hideSidebar()
   }
@@ -190,19 +210,65 @@ const Main: FC<IMainProps> = () => {
   }, [chatList, currConversationId])
   // user can not edit inputs if user had send message
   const canEditInputs = !chatList.some(item => item.isAnswer === false) && isNewConversation
-  const createNewChat = () => {
-    // if new chat is already exist, do not create new chat
-    if (conversationList.some(item => item.id === '-1')) { return }
+  const createNewChat = async (inputs?: Record<string, any>) => {
+    if (creatingConversationRef.current) { return creatingConversationRef.current }
 
-    setConversationList(produce(conversationList, (draft) => {
-      draft.unshift({
-        id: '-1',
-        name: t('app.chat.newChatDefaultName'),
-        inputs: newConversationInputs,
-        introduction: conversationIntroduction,
-        suggested_questions: suggestedQuestions,
-      })
+    const nextInputs = inputs || currInputs || null
+    setChatStarted()
+
+    creatingConversationRef.current = (async () => {
+      try {
+        const created: any = await createSession(t('app.chat.newChatDefaultName'))
+        const conversation = mapSessionToConversationItem(created) as ConversationItem
+        setConversationList(currentList => produce(currentList.filter(item => item.id !== created.id), (draft) => {
+          draft.unshift(conversation)
+        }))
+        setConversationIdChangeBecauseOfNew(true)
+        setCurrConversationId(created.id, APP_ID, true)
+        setExistConversationInfo({
+          name: conversation.name,
+          introduction: conversationIntroduction,
+          suggested_questions: suggestedQuestions,
+        })
+        setChatList(generateNewChatListWithOpenStatement('', nextInputs))
+        return conversation
+      }
+      catch (e) {
+        console.error('Failed to create local conversation:', e)
+        notify({ type: 'error', message: '新建对话失败，请稍后重试。' })
+        setChatNotStarted()
+        return null
+      }
+      finally {
+        creatingConversationRef.current = null
+      }
+    })()
+
+    return creatingConversationRef.current
+  }
+
+  const renameConversationLocally = (conversationId: string, title: string) => {
+    setConversationList(currentList => produce(currentList, (draft) => {
+      const current = draft.find(item => item.id === conversationId)
+      if (!current) { return }
+
+      current.name = title
+      current.updated_at = new Date().toISOString()
     }))
+    setExistConversationInfo({
+      name: title,
+      introduction: conversationIntroduction,
+      suggested_questions: suggestedQuestions,
+    })
+  }
+
+  const persistConversationTitle = async (conversationId: string, title: string) => {
+    try {
+      await updateSession(conversationId, { title })
+    }
+    catch (e) {
+      console.error('Failed to auto rename local session:', e)
+    }
   }
 
   // sometime introduction is not applied to state
@@ -224,7 +290,7 @@ const Main: FC<IMainProps> = () => {
     return []
   }
 
-  // init
+  // init: load local sessions and app parameters
   useEffect(() => {
     if (!hasSetAppConfig) {
       setAppUnavailable(true)
@@ -232,14 +298,10 @@ const Main: FC<IMainProps> = () => {
     }
     (async () => {
       try {
-        const [conversationData, appParams] = await Promise.all([fetchConversations(), fetchAppParams()])
-        // handle current conversation id
-        const { data: conversations, error } = conversationData as { data: ConversationItem[], error: string }
-        if (error) {
-          Toast.notify({ type: 'error', message: error })
-          throw new Error(error)
-          return
-        }
+        const [sessions, appParams] = await Promise.all([fetchSessions(), fetchAppParams()])
+        const conversations: ConversationItem[] = toConversationItems(sessions as any[])
+
+        // Restore last active session from localStorage
         const _conversationId = getConversationIdFromStorage(APP_ID)
         const currentConversation = conversations.find(item => item.id === _conversationId)
         const isNotNewConversation = !!currentConversation
@@ -271,16 +333,20 @@ const Main: FC<IMainProps> = () => {
           image_file_size_limit: system_parameters?.system_parameters || 0,
         })
         setFileConfig({
-          enabled: outerFileUploadEnabled,
-          allowed_file_types: file_upload?.allowed_file_types,
-          allowed_file_extensions: file_upload?.allowed_file_extensions,
-          allowed_file_upload_methods: file_upload?.allowed_file_upload_methods,
-          number_limits: file_upload?.number_limits,
-          fileUploadConfig: file_upload?.fileUploadConfig,
+          ...defaultFileConfig,
+          enabled: true,
+          allowed_file_types: file_upload?.allowed_file_types || defaultFileConfig.allowed_file_types,
+          allowed_file_extensions: file_upload?.allowed_file_extensions || defaultFileConfig.allowed_file_extensions,
+          allowed_file_upload_methods: file_upload?.allowed_file_upload_methods || defaultFileConfig.allowed_file_upload_methods,
+          number_limits: file_upload?.number_limits || defaultFileConfig.number_limits,
+          fileUploadConfig: file_upload?.fileUploadConfig || defaultFileConfig.fileUploadConfig,
         })
-        setConversationList(conversations as ConversationItem[])
+        setConversationList(conversations)
 
-        if (isNotNewConversation) { setCurrConversationId(_conversationId, APP_ID, false) }
+        if (isNotNewConversation) {
+          setCurrConversationId(_conversationId, APP_ID, false)
+        }
+        else if (!conversations.length) { setChatStarted() }
 
         setInited(true)
       }
@@ -325,21 +391,49 @@ const Main: FC<IMainProps> = () => {
   const [hasStopResponded, setHasStopResponded, getHasStopResponded] = useGetState(false)
   const [isRespondingConIsCurrCon, setIsRespondingConCurrCon, getIsRespondingConIsCurrCon] = useGetState(true)
   const [userQuery, setUserQuery] = useState('')
+  const toConversationItems = (sessions: any[]): ConversationItem[] => sessions.map(mapSessionToConversationItem)
+
+  const reconcileCurrentConversation = ({
+    conversationId,
+    title,
+    difyConversationId,
+    messageIncrement,
+  }: {
+    conversationId: string
+    title?: string
+    difyConversationId?: string | null
+    messageIncrement?: number
+  }) => {
+    setConversationList(currentList => produce(currentList, (draft) => {
+      const current = draft.find(item => item.id === conversationId)
+      if (!current) { return }
+
+      if (title) { current.name = title }
+      if (typeof difyConversationId !== 'undefined') { current.dify_conversation_id = difyConversationId }
+      if (messageIncrement) { current.message_count = (current.message_count || 0) + messageIncrement }
+      current.updated_at = new Date().toISOString()
+    }))
+  }
 
   const updateCurrentQA = ({
     responseItem,
     questionId,
     placeholderAnswerId,
     questionItem,
+    responseItemIds,
   }: {
     responseItem: ChatItem
     questionId: string
     placeholderAnswerId: string
     questionItem: ChatItem
+    responseItemIds?: Set<string>
   }) => {
+    const answerIds = new Set<string>([responseItem.id, placeholderAnswerId])
+    responseItemIds?.forEach(id => answerIds.add(id))
+
     // closesure new list is outdated.
     const newListWithAnswer = produce(
-      getChatList().filter(item => item.id !== responseItem.id && item.id !== placeholderAnswerId),
+      getChatList().filter(item => !answerIds.has(item.id)),
       (draft) => {
         if (!draft.find(item => item.id === questionId)) { draft.push({ ...questionItem }) }
 
@@ -356,6 +450,11 @@ const Main: FC<IMainProps> = () => {
       url: fileItem.url,
       upload_file_id: fileItem.id,
     }
+  }
+
+  const getCurrentConversation = () => {
+    const activeId = getCurrConversationId()
+    return conversationList.find(item => item.id === activeId)
   }
 
   const handleSend = async (message: string, files?: VisionFile[]) => {
@@ -375,10 +474,23 @@ const Main: FC<IMainProps> = () => {
       })
     }
 
+    let activeConversation = getCurrentConversation()
+    const isDraftConversation = getCurrConversationId() === '-1'
+    if (isDraftConversation) {
+      activeConversation = await createNewChat(currInputs || undefined) || undefined
+      if (!activeConversation) { return }
+    }
+    const activeConversationId = activeConversation?.id || getCurrConversationId()
+    const nextTitle = buildSessionTitleFromMessage(message, t('app.chat.newChatDefaultName'))
+    const shouldRenameBeforeSend = activeConversationId !== '-1' && isDefaultConversationTitle(activeConversation?.name)
+    if (shouldRenameBeforeSend) {
+      renameConversationLocally(activeConversationId, nextTitle)
+      void persistConversationTitle(activeConversationId, nextTitle)
+    }
     const data: Record<string, any> = {
       inputs: toServerInputs,
       query: message,
-      conversation_id: isNewConversation ? null : currConversationId,
+      conversation_id: activeConversation?.dify_conversation_id || null,
     }
 
     if (files && files?.length > 0) {
@@ -422,10 +534,39 @@ const Main: FC<IMainProps> = () => {
       message_files: [],
       isAnswer: true,
     }
+    const responseItemIds = new Set<string>([placeholderAnswerId, responseItem.id])
     let hasSetResponseId = false
 
-    const prevTempNewConversationId = getCurrConversationId() || '-1'
+    const prevTempNewConversationId = activeConversationId || getCurrConversationId() || '-1'
     let tempNewConversationId = ''
+    let latestTaskId = ''
+
+    const mergeResponseItem = (draftItem?: ChatItem) => ({
+      ...(draftItem || {}),
+      ...responseItem,
+      workflowProcess: responseItem.workflowProcess || draftItem?.workflowProcess,
+    })
+
+    const updateResponseInCurrentChat = () => {
+      setChatList(produce(getChatList(), (draft) => {
+        const currentIndex = draft.findIndex(item =>
+          responseItemIds.has(item.id),
+        )
+        if (currentIndex >= 0) {
+          draft[currentIndex] = mergeResponseItem(draft[currentIndex])
+          draft[currentIndex].id = responseItem.id
+          for (let index = draft.length - 1; index >= 0; index--) {
+            if (index !== currentIndex && responseItemIds.has(draft[index].id)) {
+              draft.splice(index, 1)
+            }
+          }
+          return
+        }
+
+        if (!draft.find(item => item.id === questionId)) { draft.push({ ...questionItem }) }
+        draft.push({ ...responseItem })
+      }))
+    }
 
     setRespondingTrue()
     sendChatMessage(data, {
@@ -441,12 +582,15 @@ const Main: FC<IMainProps> = () => {
           if (lastThought) { lastThought.thought = lastThought.thought + message } // need immer setAutoFreeze
         }
         if (messageId && !hasSetResponseId) {
+          responseItemIds.add(responseItem.id)
           responseItem.id = messageId
+          responseItemIds.add(messageId)
           hasSetResponseId = true
         }
 
         if (isFirstMessage && newConversationId) { tempNewConversationId = newConversationId }
 
+        if (taskId) { latestTaskId = taskId }
         setMessageTaskId(taskId)
         // has switched to other conversation
         if (prevTempNewConversationId !== getCurrConversationId()) {
@@ -458,24 +602,105 @@ const Main: FC<IMainProps> = () => {
           questionId,
           placeholderAnswerId,
           questionItem,
+          responseItemIds,
         })
       },
       async onCompleted(hasError?: boolean) {
         if (hasError) { return }
 
-        if (getConversationIdChangeBecauseOfNew()) {
-          const { data: allConversations }: any = await fetchConversations()
-          const newItem: any = await generationConversationName(allConversations[0].id)
+        const userMsg = message
+        const assistantMsg = responseItem.content || ''
+        const persistedConversationId = activeConversationId
+        const persistedConversation = getCurrentConversation() || activeConversation
+        const shouldRenameLocalSession = shouldRenameBeforeSend || isDraftConversation || isDefaultConversationTitle(persistedConversation?.name)
+        const nextDifyConversationId = tempNewConversationId || persistedConversation?.dify_conversation_id || null
+        const messageIncrement = (userMsg ? 1 : 0) + (assistantMsg ? 1 : 0)
 
-          const newAllConversations = produce(allConversations, (draft: any) => {
-            draft[0].name = newItem.name
+        // Persist messages to local session
+        const persistMessages = async (sessionId: string) => {
+          try {
+            if (userMsg) {
+              await addMessageToSession(sessionId, {
+                role: 'user',
+                content: userMsg,
+                metadata: {
+                  inputs: toServerInputs,
+                  files: data.files || [],
+                },
+              })
+            }
+            if (assistantMsg) {
+              await addMessageToSession(sessionId, {
+                role: 'assistant',
+                content: assistantMsg,
+                dify_message_id: responseItem.id,
+                metadata: {
+                  retriever_resources: responseItem.retriever_resources || [],
+                  workflow_run_id: responseItem.workflow_run_id || null,
+                  task_id: latestTaskId || messageTaskId || null,
+                },
+              })
+            }
+          }
+          catch (e) { console.error('Failed to save messages to session:', e) }
+        }
+
+        if (persistedConversationId === '-1') {
+          console.error('Cannot persist messages before a local session is created.')
+        }
+        else if (getConversationIdChangeBecauseOfNew()) {
+          try {
+            if (tempNewConversationId && persistedConversationId !== '-1') {
+              await updateSession(persistedConversationId, { dify_conversation_id: tempNewConversationId })
+            }
+            if (shouldRenameLocalSession) {
+              await persistConversationTitle(persistedConversationId, nextTitle)
+            }
+            await persistMessages(persistedConversationId)
+            reconcileCurrentConversation({
+              conversationId: persistedConversationId,
+              title: shouldRenameLocalSession ? nextTitle : undefined,
+              difyConversationId: nextDifyConversationId,
+              messageIncrement,
+            })
+            setExistConversationInfo({
+              name: shouldRenameLocalSession ? nextTitle : (persistedConversation?.name || nextTitle),
+              introduction: conversationIntroduction,
+              suggested_questions: suggestedQuestions,
+            })
+            await refreshConversationList(persistedConversationId)
+          }
+          catch (e) { console.error('Failed to persist new local conversation:', e) }
+        }
+        else {
+          // Existing conversation - persist messages and update Dify link if needed
+          await persistMessages(persistedConversationId)
+          if (tempNewConversationId && persistedConversationId !== '-1') {
+            const currentItem = conversationList.find(item => item.id === persistedConversationId)
+            if (!currentItem?.dify_conversation_id) {
+              try { await updateSession(persistedConversationId, { dify_conversation_id: tempNewConversationId }) }
+              catch (e) { console.error('Failed to update dify_conversation_id:', e) }
+            }
+          }
+          if (shouldRenameLocalSession) {
+            await persistConversationTitle(persistedConversationId, nextTitle)
+            setExistConversationInfo({
+              name: nextTitle,
+              introduction: conversationIntroduction,
+              suggested_questions: suggestedQuestions,
+            })
+          }
+          reconcileCurrentConversation({
+            conversationId: persistedConversationId,
+            title: shouldRenameLocalSession ? nextTitle : undefined,
+            difyConversationId: nextDifyConversationId,
+            messageIncrement,
           })
-          setConversationList(newAllConversations as any)
+          await refreshConversationList(persistedConversationId)
         }
         setConversationIdChangeBecauseOfNew(false)
         resetNewConversationInputs()
         setChatNotStarted()
-        setCurrConversationId(tempNewConversationId, APP_ID, true)
         setRespondingFalse()
       },
       onFile(file) {
@@ -487,13 +712,16 @@ const Main: FC<IMainProps> = () => {
           questionId,
           placeholderAnswerId,
           questionItem,
+          responseItemIds,
         })
       },
       onThought(thought) {
         isAgentMode = true
         const response = responseItem as any
         if (thought.message_id && !hasSetResponseId) {
+          responseItemIds.add(responseItem.id)
           response.id = thought.message_id
+          responseItemIds.add(thought.message_id)
           hasSetResponseId = true
         }
         // responseItem.id = thought.message_id;
@@ -523,27 +751,31 @@ const Main: FC<IMainProps> = () => {
           questionId,
           placeholderAnswerId,
           questionItem,
+          responseItemIds,
         })
       },
       onMessageEnd: (messageEnd) => {
         if (messageEnd.metadata?.annotation_reply) {
+          responseItemIds.add(responseItem.id)
           responseItem.id = messageEnd.id
+          responseItemIds.add(messageEnd.id)
           responseItem.annotation = ({
             id: messageEnd.metadata.annotation_reply.id,
             authorName: messageEnd.metadata.annotation_reply.account.name,
           } as AnnotationType)
-          const newListWithAnswer = produce(
-            getChatList().filter(item => item.id !== responseItem.id && item.id !== placeholderAnswerId),
-            (draft) => {
-              if (!draft.find(item => item.id === questionId)) { draft.push({ ...questionItem }) }
-
-              draft.push({
-                ...responseItem,
-              })
-            },
-          )
-          setChatList(newListWithAnswer)
+          updateCurrentQA({
+            responseItem,
+            questionId,
+            placeholderAnswerId,
+            questionItem,
+            responseItemIds,
+          })
           return
+        }
+        if (messageEnd.id) {
+          responseItemIds.add(responseItem.id)
+          responseItem.id = messageEnd.id
+          responseItemIds.add(messageEnd.id)
         }
         // save citations
         if (messageEnd.metadata?.retriever_resources) {
@@ -552,16 +784,14 @@ const Main: FC<IMainProps> = () => {
           const persistedConversationId = messageEnd.conversation_id || tempNewConversationId || currConversationId
           saveRetrieverResources(APP_ID, persistedConversationId, messageEnd.id, responseItem.retriever_resources || [])
         }
-        
-        const newListWithAnswer = produce(
-          getChatList().filter(item => item.id !== responseItem.id && item.id !== placeholderAnswerId),
-          (draft) => {
-            if (!draft.find(item => item.id === questionId)) { draft.push({ ...questionItem }) }
 
-            draft.push({ ...responseItem })
-          },
-        )
-        setChatList(newListWithAnswer)
+        updateCurrentQA({
+          responseItem,
+          questionId,
+          placeholderAnswerId,
+          questionItem,
+          responseItemIds,
+        })
       },
       onMessageReplace: (messageReplace) => {
         setChatList(produce(
@@ -582,49 +812,43 @@ const Main: FC<IMainProps> = () => {
       },
       onWorkflowStarted: ({ workflow_run_id, task_id }) => {
         // taskIdRef.current = task_id
+        if (task_id) { latestTaskId = task_id }
         responseItem.workflow_run_id = workflow_run_id
         responseItem.workflowProcess = {
           status: WorkflowRunningStatus.Running,
           tracing: [],
         }
-        setChatList(produce(getChatList(), (draft) => {
-          const currentIndex = draft.findIndex(item => item.id === responseItem.id)
-          draft[currentIndex] = {
-            ...draft[currentIndex],
-            ...responseItem,
-          }
-        }))
+        updateResponseInCurrentChat()
       },
       onWorkflowFinished: ({ data }) => {
-        responseItem.workflowProcess!.status = data.status as WorkflowRunningStatus
-        setChatList(produce(getChatList(), (draft) => {
-          const currentIndex = draft.findIndex(item => item.id === responseItem.id)
-          draft[currentIndex] = {
-            ...draft[currentIndex],
-            ...responseItem,
-          }
-        }))
+        responseItem.workflowProcess = responseItem.workflowProcess || {
+          status: WorkflowRunningStatus.Running,
+          tracing: [],
+        }
+        responseItem.workflowProcess.status = data.status as WorkflowRunningStatus
+        updateResponseInCurrentChat()
       },
       onNodeStarted: ({ data }) => {
-        responseItem.workflowProcess!.tracing!.push(data as any)
-        setChatList(produce(getChatList(), (draft) => {
-          const currentIndex = draft.findIndex(item => item.id === responseItem.id)
-          draft[currentIndex] = {
-            ...draft[currentIndex],
-            ...responseItem,
-          }
-        }))
+        responseItem.workflowProcess = responseItem.workflowProcess || {
+          status: WorkflowRunningStatus.Running,
+          tracing: [],
+        }
+        responseItem.workflowProcess.tracing!.push(data as any)
+        updateResponseInCurrentChat()
       },
       onNodeFinished: ({ data }) => {
-        const currentIndex = responseItem.workflowProcess!.tracing!.findIndex(item => item.node_id === data.node_id)
-        responseItem.workflowProcess!.tracing[currentIndex] = data as any
-        setChatList(produce(getChatList(), (draft) => {
-          const currentIndex = draft.findIndex(item => item.id === responseItem.id)
-          draft[currentIndex] = {
-            ...draft[currentIndex],
-            ...responseItem,
-          }
-        }))
+        responseItem.workflowProcess = responseItem.workflowProcess || {
+          status: WorkflowRunningStatus.Running,
+          tracing: [],
+        }
+        const currentIndex = responseItem.workflowProcess.tracing!.findIndex(item => item.node_id === data.node_id)
+        if (currentIndex >= 0) {
+          responseItem.workflowProcess.tracing![currentIndex] = data as any
+        }
+        else {
+          responseItem.workflowProcess.tracing!.push(data as any)
+        }
+        updateResponseInCurrentChat()
       },
     })
   }
@@ -644,6 +868,33 @@ const Main: FC<IMainProps> = () => {
     notify({ type: 'success', message: t('common.api.success') })
   }
 
+  // Refresh conversation list from local session store
+  const refreshConversationList = async (preferredConversationId?: string) => {
+    try {
+      const sessions: any[] = await fetchSessions()
+      const conversations: ConversationItem[] = toConversationItems(sessions)
+      setConversationList(conversations)
+
+      if (preferredConversationId && conversations.find(item => item.id === preferredConversationId)) {
+        setCurrConversationId(preferredConversationId, APP_ID, true)
+        return
+      }
+
+      // If current session was deleted, switch to new conversation
+      if (!conversations.find(item => item.id === currConversationId) && currConversationId !== '-1') {
+        if (conversations[0]) {
+          setCurrConversationId(conversations[0].id, APP_ID, true)
+        }
+        else {
+          setCurrConversationId('-1', APP_ID, false)
+          setChatStarted()
+          setChatList(generateNewChatListWithOpenStatement('', currInputs))
+        }
+      }
+    }
+    catch (e) { console.error('Failed to refresh session list:', e) }
+  }
+
   const renderSidebar = () => {
     if (!APP_ID || !APP_INFO || !promptConfig) { return null }
     return (
@@ -652,6 +903,8 @@ const Main: FC<IMainProps> = () => {
         onCurrentIdChange={handleConversationIdChange}
         currentId={currConversationId}
         copyRight={APP_INFO.copyright || APP_INFO.title}
+        onSessionDeleted={refreshConversationList}
+        onSessionRenamed={refreshConversationList}
       />
     )
   }
@@ -660,15 +913,18 @@ const Main: FC<IMainProps> = () => {
 
   if (!APP_ID || !APP_INFO || !promptConfig) { return <Loading type='app' /> }
 
+  const totalMessages = conversationList.reduce((sum, item) => sum + (item.message_count || 0), 0)
+
   return (
-    <div className='bg-gray-100'>
+    <div className='min-h-screen bg-[#eef5f1] text-slate-900'>
       <Header
         title={APP_INFO.title}
         isMobile={isMobile}
         onShowSideBar={showSidebar}
         onCreateNewChat={() => handleConversationIdChange('-1')}
       />
-      <div className="flex rounded-t-2xl bg-white overflow-hidden">
+      <div className="relative flex overflow-hidden bg-[radial-gradient(circle_at_16%_0%,rgba(45,212,191,0.22),transparent_32%),radial-gradient(circle_at_84%_10%,rgba(14,165,233,0.16),transparent_34%),linear-gradient(135deg,#f8fffc_0%,#edf6f2_50%,#e8f0ee_100%)]">
+        <div className='pointer-events-none absolute inset-0 opacity-[0.28]' style={{ backgroundImage: 'linear-gradient(rgba(15,23,42,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,0.08) 1px, transparent 1px)', backgroundSize: '36px 36px' }} />
         {/* sidebar */}
         {!isMobile && renderSidebar()}
         {isMobile && isShowSidebar && (
@@ -679,7 +935,45 @@ const Main: FC<IMainProps> = () => {
           </div>
         )}
         {/* main */}
-        <div className='flex-grow flex flex-col h-[calc(100vh_-_3rem)] overflow-y-auto'>
+        <div className='relative flex h-[calc(100vh_-_4rem)] flex-grow flex-col overflow-y-auto'>
+          <section className='mx-auto w-full max-w-[1120px] px-4 pt-5 pc:px-8'>
+            <div className='overflow-hidden rounded-[2rem] border border-white/80 bg-white/72 p-5 shadow-[0_22px_70px_rgba(15,23,42,0.08)] backdrop-blur-xl'>
+              <div className='flex flex-col gap-4 pc:flex-row pc:items-center pc:justify-between'>
+                <div>
+                  <div className='inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-800'>
+                    <span className='h-2 w-2 rounded-full bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.8)]' />
+                    智能检索系统
+                  </div>
+                  <h1 className='mt-3 text-2xl font-black tracking-[-0.03em] text-slate-950 pc:text-3xl'>面向本地知识库的智能问答与证据召回</h1>
+                  <p className='mt-2 max-w-2xl text-sm leading-6 text-slate-600'>从上传文档、向量入库到多轮对话恢复，系统会把本地 Qdrant 检索结果与 Dify 工作流回答连接在同一条链路里。</p>
+                </div>
+                <div className='flex flex-col gap-3 pc:min-w-[360px]'>
+                  <div className='grid grid-cols-3 gap-2'>
+                  <div className='rounded-2xl border border-slate-100 bg-slate-50 px-3 py-3'>
+                    <div className='text-xl font-black text-slate-900'>{conversationList.length}</div>
+                    <div className='mt-1 text-[11px] font-medium text-slate-500'>本地会话</div>
+                  </div>
+                  <div className='rounded-2xl border border-emerald-100 bg-emerald-50 px-3 py-3'>
+                    <div className='text-xl font-black text-emerald-800'>{totalMessages}</div>
+                    <div className='mt-1 text-[11px] font-medium text-emerald-700'>历史消息</div>
+                  </div>
+                  <div className='rounded-2xl border border-cyan-100 bg-cyan-50 px-3 py-3'>
+                    <div className='text-xl font-black text-cyan-800'>RAG</div>
+                    <div className='mt-1 text-[11px] font-medium text-cyan-700'>检索链路</div>
+                  </div>
+                  </div>
+                  <button
+                    type='button'
+                    aria-label='新建检索对话'
+                    className='flex h-11 items-center justify-center rounded-2xl border border-slate-950 bg-slate-950 px-4 text-sm font-black text-emerald-100 shadow-[0_14px_34px_rgba(15,23,42,0.18)] transition hover:-translate-y-0.5 hover:bg-emerald-950'
+                    onClick={() => handleConversationIdChange('-1')}
+                  >
+                    新建检索对话
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
           <ConfigSence
             conversationName={conversationName}
             hasSetInputs={hasSetInputs}
@@ -694,7 +988,7 @@ const Main: FC<IMainProps> = () => {
 
           {
             hasSetInputs && (
-              <div className='relative grow pc:w-[794px] max-w-full mobile:w-full pb-[180px] mx-auto mb-3.5' ref={chatListDomRef}>
+              <div className='relative mx-auto mb-3.5 grow mobile:w-full pc:w-[860px] max-w-full px-3.5 pb-[188px]' ref={chatListDomRef}>
                 <Chat
                   chatList={chatList}
                   onSend={handleSend}

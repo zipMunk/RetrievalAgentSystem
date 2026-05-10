@@ -24,7 +24,7 @@ foreach ($service in $services) {
 }
 
 Write-Host ''
-Write-Host '[Phase 2/3] Testing Backend /api/retrieval directly...' -ForegroundColor Yellow
+Write-Host '[Phase 2/3] Testing Backend /retrieval and /api/retrieval directly...' -ForegroundColor Yellow
 
 $backendPayload = @{
     query = 'test query for backend'
@@ -35,12 +35,20 @@ $backendPayload = @{
 } | ConvertTo-Json
 
 try {
+    $difyResponse = Invoke-RestMethod -Method Post `
+        -Uri 'http://localhost:8000/retrieval' `
+        -Headers @{'Content-Type' = 'application/json'} `
+        -Body $backendPayload `
+        -TimeoutSec 5
+
     $backendResponse = Invoke-RestMethod -Method Post `
         -Uri 'http://localhost:8000/api/retrieval' `
         -Headers @{'Content-Type' = 'application/json'} `
         -Body $backendPayload `
         -TimeoutSec 5
     
+    Write-Host "  OK Backend /retrieval responded" -ForegroundColor Green
+    Write-Host "    Records returned: $($difyResponse.records.Count)" -ForegroundColor Gray
     Write-Host "  OK Backend /api/retrieval responded" -ForegroundColor Green
     Write-Host "    Records returned: $($backendResponse.records.Count)" -ForegroundColor Gray
     
@@ -82,7 +90,7 @@ Write-Host '  Frontend (3000)' -ForegroundColor Gray
 Write-Host '  Down arrow' -ForegroundColor Gray
 Write-Host '  /api/retrieval proxy route' -ForegroundColor Gray
 Write-Host '  Down arrow' -ForegroundColor Gray
-Write-Host '  Backend (8000) /api/retrieval' -ForegroundColor Gray
+    Write-Host '  Backend (8000) /retrieval and /api/retrieval' -ForegroundColor Gray
 Write-Host '  Down arrow' -ForegroundColor Gray
 Write-Host '  Qdrant (6333) vector database' -ForegroundColor Gray
 Write-Host ''

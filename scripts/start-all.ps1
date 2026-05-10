@@ -47,6 +47,14 @@ if (Test-Path $nodeModules) {
     $preflightOk = $false
 }
 
+# --- ngrok (optional) ---
+$ngrokExe = Get-Command ngrok -ErrorAction SilentlyContinue
+if ($ngrokExe) {
+    Write-Host '[OK]   ngrok is installed' -ForegroundColor Green
+} else {
+    Write-Host '[WARN] ngrok is not installed. Tunnel for cloud Dify will be skipped.' -ForegroundColor Yellow
+}
+
 # --- Port availability ---
 $ports = @(6333, 8000, 3000)
 $portNames = @{ 6333 = 'Qdrant'; 8000 = 'Backend'; 3000 = 'Frontend' }
@@ -183,9 +191,32 @@ if (-not (Start-ServiceWindow -Name 'Frontend' -ScriptPath 'start-frontend.ps1' 
     $allOk = $false
 }
 
-# Frontend readiness is not critical for the overall stack, so we do a brief
-# wait rather than blocking the script.
-Start-Sleep -Seconds 3
+# Frontend must be truly ready on port 3000 for browser and proxy tests.
+if ($allOk) {
+    $frontendReady = Wait-Ready -Url 'http://localhost:3000' -Label 'Frontend' -TimeoutSeconds 45 -IntervalSeconds 2
+    if (-not $frontendReady) {
+        Write-Host '  Frontend did not become ready on port 3000 in time.' -ForegroundColor Yellow
+    }
+}
+
+# 4. ngrok (optional - for cloud Dify access)
+$ngrokReady = $false
+$ngrokUrl = $null
+if ($ngrokExe) {
+    if (-not (Start-ServiceWindow -Name 'ngrok' -ScriptPath 'start-ngrok.ps1' -Description 'Public Tunnel')) {
+        Write-Host '  ngrok window failed to launch, continuing without it.' -ForegroundColor Yellow
+    } else {
+        # Wait for ngrok to expose its local API, then grab the public URL.
+        $ngrokReady = Wait-Ready -Url 'http://localhost:4040/api/tunnels' -Label 'ngrok API' -TimeoutSeconds 25 -IntervalSeconds 2
+        if ($ngrokReady) {
+            try {
+                $tunnelInfo = Invoke-RestMethod -Uri 'http://localhost:4040/api/tunnels' -TimeoutSec 3
+                $tunnel = $tunnelInfo.tunnels | Where-Object { $_.proto -eq 'https' } | Select-Object -First 1
+                if ($tunnel) { $ngrokUrl = $tunnel.public_url }
+            } catch { }
+        }
+    }
+}
 
 # ---------------------------------------------------------------------------
 # Final status
@@ -203,6 +234,10 @@ Write-Host 'Service URLs:' -ForegroundColor Green
 Write-Host '  Frontend:     http://localhost:3000' -ForegroundColor White
 Write-Host '  Backend:      http://localhost:8000' -ForegroundColor White
 Write-Host '  Qdrant:       http://localhost:6333' -ForegroundColor White
+if ($ngrokUrl) {
+    Write-Host "  ngrok:        $ngrokUrl" -ForegroundColor White
+    Write-Host '                (Dify API endpoint - Dify auto-appends /retrieval)' -ForegroundColor Gray
+}
 Write-Host ''
 Write-Host 'Verify with:' -ForegroundColor Yellow
 Write-Host '  ./scripts/smoke-test.ps1' -ForegroundColor Gray

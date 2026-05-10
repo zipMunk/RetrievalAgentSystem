@@ -1,0 +1,192 @@
+[
+  {
+    "id": "f8803cc9add449419a6b92c8875c3c7a",
+    "session_id": "321e1dce40ac40b28ecc348fbb5301fd",
+    "title": "什么是领域驱动设计",
+    "created_at": "2026-05-09T14:45:31.554811+00:00",
+    "updated_at": "2026-05-09T14:46:08.176883+00:00",
+    "message_count": 2,
+    "dify_conversation_id": "03bb19e0-3bf4-4aca-997d-c4c5b4ec36aa",
+    "status": "active"
+  },
+  {
+    "id": "c019cef9dcb54355b336b494286b89d1",
+    "session_id": "0120903786ba4542b8d70f7884d02d7d",
+    "title": "你好i",
+    "created_at": "2026-05-09T14:49:28.634309+00:00",
+    "updated_at": "2026-05-09T14:49:57.775512+00:00",
+    "message_count": 2,
+    "dify_conversation_id": "575915de-e4f7-4727-927d-81c3d3964baf",
+    "status": "active"
+  },
+  {
+    "id": "4115c9a7a18b49cabf947b0b3265a435",
+    "session_id": "5b3fc254-d379-4497-ba5b-4a62d8061d8c",
+    "title": "cookie-check",
+    "created_at": "2026-05-09T16:43:23.356886+00:00",
+    "updated_at": "2026-05-10T06:16:35.711310+00:00",
+    "message_count": 1,
+    "dify_conversation_id": "af95eef4-2441-4364-9d99-dec1dd51a31b",
+    "status": "active"
+  },
+  {
+    "id": "1e0b9649cea74360aa2edb5ad5e095c7",
+    "session_id": "02659ecd-fc82-42d7-9c2a-3a052cd1e81c",
+    "title": "message-probe",
+    "created_at": "2026-05-09T18:40:44.001242+00:00",
+    "updated_at": "2026-05-09T18:40:44.047611+00:00",
+    "message_count": 1,
+    "dify_conversation_id": null,
+    "status": "active"
+  },
+  {
+    "id": "293ea2cdb65047d99695ea40a77a5197",
+    "session_id": "d9dc22b3-1d00-4b6b-9000-973ed6a04f55",
+    "title": "What is semantic retrieval in software engineeri",
+    "created_at": "2026-05-09T18:40:53.352579+00:00",
+    "updated_at": "2026-05-09T18:47:21.973710+00:00",
+    "message_count": 6,
+    "dify_conversation_id": "c378e593-2d41-4c65-917e-18faba920f30",
+    "status": "active"
+  },
+  {
+    "id": "6a5eec5a438c4641bf102e0794eff151",
+    "session_id": "d9dc22b3-1d00-4b6b-9000-973ed6a04f55",
+    "title": "What is FastAPI framework used for in backend se",
+    "created_at": "2026-05-09T18:47:23.402381+00:00",
+    "updated_at": "2026-05-09T18:51:23.116758+00:00",
+    "message_count": 6,
+    "dify_conversation_id": "fb3dcff5-e079-4e85-b9a4-0e7957d50c39",
+    "status": "active"
+  },
+  {
+    "id": "09d03251782948ac872647ed271a35f9",
+    "session_id": "cf3218f6-d6e7-45f7-b613-6fadcd81e483",
+    "title": "What is FastAPI framework used for in backend se",
+    "created_at": "2026-05-09T18:57:42.764774+00:00",
+    "updated_at": "2026-05-09T19:05:10.193226+00:00",
+    "message_count": 6,
+    "dify_conversation_id": "006530b5-a02f-446d-87bd-2840f0a47fc1",
+    "status": "active"
+  },
+  {
+    "id": "e0224185654a4213af72ee907631f72b",
+    "session_id": "b9c01cf7-9740-4519-b387-8a2ba2c5108b",
+    "title": "detail-probe",
+    "created_at": "2026-05-09T19:27:55.788666+00:00",
+    "updated_at": "2026-05-09T19:27:55.831985+00:00",
+    "message_count": 1,
+    "dify_conversation_id": null,
+    "status": "active"
+  },
+  {
+    "id": "b4df8a1788604e6890b75ca2a70522bb",
+    "session_id": "e7742175-80f6-4cc1-8781-a1f20fa4b23b",
+    "title": "semantic retrieval definition",
+    "created_at": "2026-05-09T19:28:06.075976+00:00",
+    "updated_at": "2026-05-09T19:31:06.867169+00:00",
+    "message_count": 4,
+    "dify_conversation_id": "e7fe46ca-ec83-4f18-aaf0-6e2cf944d544",
+    "status": "active"
+  },
+  {
+    "id": "2755f1be96204cbbac277ddb0cb97306",
+    "session_id": "e7742175-80f6-4cc1-8781-a1f20fa4b23b",
+    "title": "fastapi backend role",
+    "created_at": "2026-05-09T19:31:07.006438+00:00",
+    "updated_at": "2026-05-09T19:34:09.719419+00:00",
+    "message_count": 4,
+    "dify_conversation_id": "f8ac1528-5e47-4bd2-b975-1894d80c6685",
+    "status": "active"
+  },
+  {
+    "id": "f98b9aac6451491f89ae6bf715b32903",
+    "session_id": "4903edea-edb7-4ef6-a619-378d8ce3c237",
+    "title": "semantic retrieval definition",
+    "created_at": "2026-05-09T19:34:56.390448+00:00",
+    "updated_at": "2026-05-09T19:38:18.346444+00:00",
+    "message_count": 4,
+    "dify_conversation_id": "6a93a63c-47a6-437a-bb29-243ed2c48a2e",
+    "status": "active"
+  },
+  {
+    "id": "42c7de5d5af3411fa46c67405b885864",
+    "session_id": "4903edea-edb7-4ef6-a619-378d8ce3c237",
+    "title": "fastapi backend role",
+    "created_at": "2026-05-09T19:38:21.468048+00:00",
+    "updated_at": "2026-05-09T19:40:13.063521+00:00",
+    "message_count": 2,
+    "dify_conversation_id": "e257a365-7384-4992-9503-c933d62f7478",
+    "status": "active"
+  },
+  {
+    "id": "986f8e14914e48358fffd4157dc59da6",
+    "session_id": "34c0f799-70d1-4d7d-af4c-49fe7c6868e1",
+    "title": "semantic retrieval definition",
+    "created_at": "2026-05-09T19:41:28.806812+00:00",
+    "updated_at": "2026-05-09T19:44:59.810336+00:00",
+    "message_count": 4,
+    "dify_conversation_id": "b3277c09-21ff-42fe-a54c-cb6a2d9ff0f9",
+    "status": "active"
+  },
+  {
+    "id": "f9b85c1e8cee463d9514c8f04056f50d",
+    "session_id": "34c0f799-70d1-4d7d-af4c-49fe7c6868e1",
+    "title": "fastapi backend role",
+    "created_at": "2026-05-09T19:45:02.299624+00:00",
+    "updated_at": "2026-05-09T19:49:57.190156+00:00",
+    "message_count": 2,
+    "dify_conversation_id": "f8b6d64f-7b2f-4f55-9cc3-4470de8a6795",
+    "status": "active"
+  },
+  {
+    "id": "8457babc0bcf44718907c40fcad08ceb",
+    "session_id": "580633ce-7421-4195-83e3-407536c4cd41",
+    "title": "微服务架构",
+    "created_at": "2026-05-10T02:47:47.285684+00:00",
+    "updated_at": "2026-05-10T03:05:09.844136+00:00",
+    "message_count": 4,
+    "dify_conversation_id": "9cf50044-3198-47bb-92ce-2886e5096d97",
+    "status": "active"
+  },
+  {
+    "id": "d89a68a749464b49904b15fa47d48234",
+    "session_id": "28a565a7-861f-4469-8bfc-d4ec60ced910",
+    "title": "语义检索定义",
+    "created_at": "2026-05-10T03:00:22.965661+00:00",
+    "updated_at": "2026-05-10T03:03:17.642073+00:00",
+    "message_count": 2,
+    "dify_conversation_id": "f3e6d7e6-69c0-4f3b-8dc7-2485ac870bc0",
+    "status": "active"
+  },
+  {
+    "id": "e3b5846ae69d4a668cfe2fe85a5b2fc7",
+    "session_id": "local-default-workspace",
+    "title": "如何进行成功的软件架构设计",
+    "created_at": "2026-05-10T06:38:40.818006+00:00",
+    "updated_at": "2026-05-10T06:49:57.856349+00:00",
+    "message_count": 6,
+    "dify_conversation_id": "5cf389ec-750e-40ef-a91d-0c4506621470",
+    "status": "active"
+  },
+  {
+    "id": "131da8d51b2e4612a496855c9f7faee9",
+    "session_id": "local-default-workspace",
+    "title": "如何进行软件的运行架构设计",
+    "created_at": "2026-05-10T08:09:13.735376+00:00",
+    "updated_at": "2026-05-10T08:11:55.388683+00:00",
+    "message_count": 2,
+    "dify_conversation_id": "35043393-a275-4954-9f6b-f0bf554af6ef",
+    "status": "active"
+  },
+  {
+    "id": "9fdd78b423c543318fa13335d299b34b",
+    "session_id": "local-default-workspace",
+    "title": "什么是软件架构设计的五视图法",
+    "created_at": "2026-05-10T08:31:44.074315+00:00",
+    "updated_at": "2026-05-10T08:51:03.422385+00:00",
+    "message_count": 8,
+    "dify_conversation_id": "5c40d6ba-6bcb-4e87-b0e1-f902f08c9626",
+    "status": "active"
+  }
+]

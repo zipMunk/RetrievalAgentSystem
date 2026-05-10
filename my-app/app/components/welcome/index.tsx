@@ -81,8 +81,11 @@ const Welcome: FC<IWelcomeProps> = ({
 
   const renderHeader = () => {
     return (
-      <div className='absolute top-0 left-0 right-0 flex items-center justify-between border-b border-gray-100 mobile:h-12 tablet:h-16 px-8 bg-white'>
-        <div className='text-gray-900'>{conversationName}</div>
+      <div className='mx-auto mt-5 flex max-w-[1120px] items-center justify-between px-4 pc:px-8'>
+        <div className='w-full rounded-[1.5rem] border border-white/80 bg-white/64 px-5 py-3 shadow-[0_14px_36px_rgba(15,23,42,0.06)] backdrop-blur'>
+          <div className='text-[11px] font-black uppercase tracking-[0.22em] text-emerald-700'>当前检索任务</div>
+          <div className='mt-1 truncate text-base font-black text-slate-950'>{conversationName}</div>
+        </div>
       </div>
     )
   }
@@ -330,9 +333,7 @@ const Welcome: FC<IWelcomeProps> = ({
     if ((!isPublicVersion && !canEditInputs) || !hasVar) { return null }
 
     return (
-      <div
-        className='pt-[88px] mb-5'
-      >
+      <div className='mb-5 pt-5'>
         {isPublicVersion ? renderHasSetInputsPublic() : renderHasSetInputsPrivate()}
       </div>)
   }
@@ -340,11 +341,11 @@ const Welcome: FC<IWelcomeProps> = ({
   return (
     <div className='relative mobile:min-h-[48px] tablet:min-h-[64px]'>
       {hasSetInputs && renderHeader()}
-      <div className='mx-auto pc:w-[794px] max-w-full mobile:w-full px-3.5'>
+      <div className='mx-auto pc:w-[860px] max-w-full mobile:w-full px-3.5'>
         {/*  Has't set inputs  */}
         {
           !hasSetInputs && (
-            <div className='mobile:pt-[72px] tablet:pt-[128px] pc:pt-[200px]'>
+            <div className='mobile:pt-[42px] tablet:pt-[72px] pc:pt-[96px]'>
               {hasVar
                 ? (
                   renderVarPanel()

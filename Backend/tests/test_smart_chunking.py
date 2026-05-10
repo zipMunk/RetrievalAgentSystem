@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import subprocess
@@ -59,6 +60,75 @@ def test_build_documents_from_files_splits_markdown_by_structure_and_tokens(tmp_
     assert any(cast(dict[str, Any], doc["metadata"])["section_title"] == "FastAPI Section" for doc in typed_documents)
     assert all("continuity_score_prev" in cast(dict[str, Any], doc["metadata"]) for doc in typed_documents)
     assert all("continuity_score_next" in cast(dict[str, Any], doc["metadata"]) for doc in typed_documents)
+
+
+def test_build_documents_from_pdf_extracts_text_and_labels_source_type(tmp_path) -> None:
+    """PDF input should become markdown-aware chunks with source_type 'pdf'."""
+
+    assert MODEL_DIR.exists(), "Local Qwen embedding model must be downloaded before this test runs."
+
+    fitz = importlib.import_module("fitz")
+
+    file_path = tmp_path / "report.pdf"
+    doc = fitz.open()
+    doc.set_metadata({"title": "Embedding Report"})
+    page = doc.new_page()
+    page.insert_text((72, 72), "Vector databases store embeddings for fast retrieval. " * 30, fontsize=11)
+    doc.save(str(file_path))
+    doc.close()
+
+    documents = build_documents_from_files(
+        [file_path],
+        base_dir=tmp_path,
+        model_dir=MODEL_DIR,
+        chunk_max_tokens=48,
+        chunk_overlap_tokens=8,
+    )
+
+    typed_documents = [cast(dict[str, Any], document) for document in documents]
+    assert len(documents) >= 1
+    assert all(
+        cast(dict[str, Any], doc["metadata"])["source_type"] == "pdf"
+        for doc in typed_documents
+    )
+    assert all(
+        cast(dict[str, Any], doc["metadata"])["file_name"] == "report.pdf"
+        for doc in typed_documents
+    )
+    assert all(cast(dict[str, Any], doc)["title"] == "Page 1" for doc in typed_documents)
+    assert all(cast(dict[str, Any], doc["metadata"])["structure_type"] == "pdf" for doc in typed_documents)
+    # At least one chunk should contain the PDF content
+    assert any("Vector databases" in cast(dict[str, Any], doc)["content"] for doc in typed_documents)
+    assert any(
+        cast(dict[str, Any], doc)["content"].startswith("Page 1")
+        or cast(dict[str, Any], doc)["content"].startswith("## Page 1")
+        for doc in typed_documents
+    )
+
+
+def test_build_documents_from_files_skips_invalid_pdf_and_continues(tmp_path) -> None:
+    """Invalid PDF files should be skipped without blocking valid neighbors."""
+
+    assert MODEL_DIR.exists(), "Local Qwen embedding model must be downloaded before this test runs."
+
+    valid_text_path = tmp_path / "notes.txt"
+    valid_text_path.write_text("Hybrid retrieval combines dense and lexical search.", encoding="utf-8")
+
+    invalid_pdf_path = tmp_path / "broken.pdf"
+    invalid_pdf_path.write_bytes(b"not-a-real-pdf")
+
+    documents = build_documents_from_files(
+        [valid_text_path, invalid_pdf_path],
+        base_dir=tmp_path,
+        model_dir=MODEL_DIR,
+        chunk_max_tokens=48,
+        chunk_overlap_tokens=8,
+    )
+
+    typed_documents = [cast(dict[str, Any], document) for document in documents]
+    assert typed_documents
+    assert all(cast(dict[str, Any], doc["metadata"])["file_name"] == "notes.txt" for doc in typed_documents)
+    assert all(cast(dict[str, Any], doc["metadata"])["source_type"] == "text" for doc in typed_documents)
 
 
 def test_manual_ingest_dry_run_reports_chunk_count(tmp_path) -> None:

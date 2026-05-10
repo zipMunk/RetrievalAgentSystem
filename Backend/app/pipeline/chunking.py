@@ -116,6 +116,21 @@ def _split_text_sections(content: str, fallback_title: str) -> list[StructuralSe
     ]
 
 
+def _split_pdf_sections(content: str, fallback_title: str) -> list[StructuralSection]:
+    """Split PDF-derived markdown into sections while preserving PDF source type."""
+
+    markdown_sections = _split_markdown_sections(content, fallback_title)
+    return [
+        StructuralSection(
+            section_title=section.section_title,
+            section_path=section.section_path,
+            structure_type="pdf",
+            content=section.content,
+        )
+        for section in markdown_sections
+    ]
+
+
 def _split_section_blocks(section: StructuralSection) -> list[str]:
     blocks = [block.strip() for block in re.split(r"\n\s*\n", section.content) if block.strip()]
     return blocks or [section.content.strip()]
@@ -329,9 +344,12 @@ def build_chunked_documents(
     )
     tokenizer = get_local_qwen_tokenizer(str(model_dir))
     embedder = get_local_qwen_embedder(str(model_dir))
+    suffix = file_path.suffix.lower()
     sections = (
         _split_markdown_sections(content, title)
-        if file_path.suffix.lower() == ".md"
+        if suffix == ".md"
+        else _split_pdf_sections(content, title)
+        if suffix == ".pdf"
         else _split_text_sections(content, title)
     )
 

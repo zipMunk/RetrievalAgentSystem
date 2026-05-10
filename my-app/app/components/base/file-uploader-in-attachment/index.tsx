@@ -26,9 +26,13 @@ interface Option {
 }
 interface FileUploaderInAttachmentProps {
   fileConfig: FileUpload
+  compact?: boolean
+  compactListOnly?: boolean
 }
 const FileUploaderInAttachment = ({
   fileConfig,
+  compact = false,
+  compactListOnly = false,
 }: FileUploaderInAttachmentProps) => {
   const { t } = useTranslation()
   const files = useStore(s => s.files)
@@ -54,11 +58,15 @@ const FileUploaderInAttachment = ({
       <Button
         key={option.value}
         // variant='tertiary'
-        className={cn('relative grow', open && 'bg-components-button-tertiary-bg-hover')}
+        className={cn(
+          'relative grow',
+          compact && '!h-9 !w-9 !min-w-9 !grow-0 !justify-center !rounded-full !border-gray-200 !bg-gray-50 !p-0 hover:!bg-gray-100',
+          open && 'bg-components-button-tertiary-bg-hover',
+        )}
         disabled={!!(fileConfig.number_limits && files.length >= fileConfig.number_limits)}
       >
         {option.icon}
-        <span className='ml-1'>{option.label}</span>
+        {!compact && <span className='ml-1'>{option.label}</span>}
         {
           option.value === TransferMethod.local_file && (
             <FileInput fileConfig={fileConfig} />
@@ -73,6 +81,8 @@ const FileUploaderInAttachment = ({
   const renderOption = useCallback((option: Option) => {
     if (option.value === TransferMethod.local_file && fileConfig?.allowed_file_upload_methods?.includes(TransferMethod.local_file)) { return renderButton(option) }
 
+    if (compact) { return null }
+
     if (option.value === TransferMethod.remote_url && fileConfig?.allowed_file_upload_methods?.includes(TransferMethod.remote_url)) {
       return (
         <FileFromLinkOrLocal
@@ -83,14 +93,16 @@ const FileUploaderInAttachment = ({
         />
       )
     }
-  }, [renderButton, renderTrigger, fileConfig])
+  }, [compact, renderButton, renderTrigger, fileConfig])
 
   return (
     <div>
-      <div className='flex items-center space-x-1'>
-        {options.map(renderOption)}
-      </div>
-      <div className='mt-1 space-y-1'>
+      {!compactListOnly && (
+        <div className={cn('flex items-center space-x-1', compact && files.length > 0 && 'hidden')}>
+          {options.map(renderOption)}
+        </div>
+      )}
+      <div className={cn('mt-1 space-y-1', compact && 'hidden', compactListOnly && 'mt-0')}>
         {
           files.map(file => (
             <FileItem
@@ -110,20 +122,28 @@ const FileUploaderInAttachment = ({
 
 interface FileUploaderInAttachmentWrapperProps {
   value?: FileEntity[]
-  onChange: (files: FileEntity[]) => void
+  onChange?: (files: FileEntity[]) => void
   fileConfig: FileUpload
+  compact?: boolean
+  compactListOnly?: boolean
 }
 const FileUploaderInAttachmentWrapper = ({
   value,
   onChange,
   fileConfig,
+  compact = false,
+  compactListOnly = false,
 }: FileUploaderInAttachmentWrapperProps) => {
   return (
     <FileContextProvider
       value={value}
       onChange={onChange}
     >
-      <FileUploaderInAttachment fileConfig={fileConfig} />
+      <FileUploaderInAttachment
+        fileConfig={fileConfig}
+        compact={compact}
+        compactListOnly={compactListOnly}
+      />
     </FileContextProvider>
   )
 }

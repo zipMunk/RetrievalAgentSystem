@@ -69,6 +69,21 @@ export interface RetrieverResource {
   url?: string
 }
 
+export interface PrivateKnowledgeBase {
+  id: string
+  name: string
+  slug: string
+  description: string
+  owner: string
+  collection_name: string
+  document_count: number
+  chunk_count: number
+  created_at: string
+  updated_at: string
+  last_ingested_at?: string | null
+  status: string
+}
+
 export interface IChatItem {
   id: string
   content: string
@@ -116,6 +131,34 @@ export interface ConversationItem {
   inputs: Record<string, any> | null
   introduction: string
   suggested_questions?: string[]
+  /** Local session's Dify conversation ID (for chat-messages API continuity) */
+  dify_conversation_id?: string | null
+  message_count?: number
+  created_at?: string
+  updated_at?: string
+}
+
+// --- Local Session Types ---
+
+export interface SessionMessageData {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+  created_at: string
+  metadata?: Record<string, any>
+}
+
+export interface SessionListItem {
+  id: string
+  name: string
+  dify_conversation_id?: string | null
+  created_at: string
+  updated_at: string
+  message_count: number
+}
+
+export interface SessionDetail extends SessionListItem {
+  messages: SessionMessageData[]
 }
 
 export interface AppInfo {
